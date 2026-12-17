@@ -1,0 +1,5591 @@
+<!DOCTYPE html>
+
+
+<html lang="zh">
+
+
+<head>
+
+
+<meta charset="UTF-8">
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>ORIRI 知了 · CICADA 双模型</title>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+
+<link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Ma+Shan+Zheng&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+
+<style>
+
+
+/* ============================================================
+
+
+   ORIRI 知了 · CICADA 双模型
+
+
+   Digital Humanities Lab · 米白 + 茶褐 + 翠绿
+
+
+   非对称双栏 · 语义原子化 · 古典与现代融合
+
+
+   ============================================================ */
+
+
+
+
+
+:root {
+
+
+  --cream: oklch(97.5% 0.004 95);
+
+
+  --cream-warm: oklch(96% 0.006 90);
+
+
+  --paper: oklch(99% 0.003 95);
+
+
+  --tea-brown: oklch(42% 0.1 70);
+
+
+  --tea-brown-dark: oklch(34% 0.09 68);
+
+
+  --tea-brown-light: oklch(54% 0.09 72);
+
+
+  --emerald: oklch(58% 0.16 155);
+
+
+  --emerald-bright: oklch(68% 0.18 155);
+
+
+  --emerald-subtle: oklch(92% 0.04 155);
+
+
+  --emerald-glow: oklch(96% 0.06 155);
+
+
+  --text-main: oklch(16% 0.01 120);
+
+
+  --text-secondary: oklch(38% 0.01 120);
+
+
+  --text-tertiary: oklch(55% 0.01 120);
+
+
+  --text-muted: oklch(70% 0.01 120);
+
+
+  --rule: oklch(88% 0.008 100);
+
+
+  --rule-light: oklch(94% 0.005 100);
+
+
+  --shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.04);
+
+
+  --shadow-md: 0 2px 8px oklch(0% 0 0 / 0.06);
+
+
+  --radius: 4px;
+
+
+  --radius-sm: 3px;
+
+
+  --font-brand: 'GFS Didot', 'Didot', serif;
+
+
+  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+
+
+  --font-calligraphy: 'Ma Shan Zheng', 'STLiti', serif;
+
+
+  --font-serif: 'Noto Serif SC', 'SimSun', 'STSong', serif;
+
+
+  --font-sans: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+
+
+  --font-mono: 'DM Mono', 'SF Mono', monospace;
+
+
+  --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+
+
+}
+
+
+
+
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+
+html{font-size: clamp(13px, 1.05vw, 16px)}
+
+
+body{
+
+
+  font-family: var(--font-sans);
+
+
+  background: var(--cream);
+
+
+  color: var(--text-main);
+
+
+  min-height: 100vh;
+
+
+  display: grid;
+
+
+  grid-template-rows: auto 1fr auto;
+
+
+  -webkit-font-smoothing: antialiased;
+
+
+}
+
+
+
+
+
+/* ===== HEADER ===== */
+
+
+.app-header {
+
+
+  display: flex; align-items: center; gap: 0.8rem;
+
+
+  padding: 1.1rem 2.5rem;
+
+
+  background: #99806C;
+
+
+  border-bottom: 1px solid oklch(57% 0.06 70 / 0.35);
+
+
+}
+
+
+.logo-area { display: flex; align-items: center; gap: 0.5rem; }
+
+
+.logo-svg { width: 30px; height: 30px; flex-shrink: 0; }
+
+
+.brand-name {
+
+
+  font-family: var(--font-brand); font-size: 1.4rem; color: #fff;
+
+
+  letter-spacing: 0.06em; line-height: 1; font-weight: 400;
+
+
+}
+
+
+.brand-sub {
+
+
+  font-family: var(--font-calligraphy); font-size: 0.75rem;
+
+
+  color: oklch(78% 0.03 80); letter-spacing: 0.08em; line-height: 1;
+
+
+}
+
+
+.header-right {
+
+
+  margin-left: auto; display: flex; align-items: center; gap: 1rem;
+
+
+}
+
+
+.status-indicator {
+
+
+  display: flex; align-items: center; gap: 0.35rem;
+
+
+  font-size: 0.6rem; color: oklch(72% 0.03 80);
+
+
+}
+
+
+.status-dot {
+
+
+  width: 5px; height: 5px; border-radius: 50%;
+
+
+  background: var(--emerald);
+
+
+}
+
+
+.badge {
+
+
+  font-size: 0.58rem; padding: 0.22rem 0.6rem; border-radius: var(--radius-sm);
+
+
+  background: oklch(36% 0.05 80 / 0.5); color: oklch(78% 0.04 80);
+
+
+  letter-spacing: 0.04em;
+
+
+}
+
+
+
+
+
+/* ===== MAIN CONTENT ===== */
+
+
+.main-grid {
+
+
+  display: grid;
+
+
+  grid-template-columns: 2fr 1px 1fr;
+
+
+  min-height: 0; overflow: hidden;
+
+
+  padding: 0 1.5rem 1.5rem;
+
+
+  gap: 2rem;
+
+
+}
+
+
+
+
+
+/* Gutter */
+
+
+.gutter-v {
+
+
+  width: 1px; background: var(--rule);
+
+
+  margin: 1.5rem 0;
+
+
+}
+
+
+
+
+
+/* ===== LEFT COLUMN —Translation ===== */
+
+
+.col-left {
+
+
+  display: flex; flex-direction: column; gap: 1.5rem;
+
+
+  padding-top: 1.5rem;
+
+
+  overflow: hidden;
+
+
+}
+
+
+.input-section {
+
+
+  flex: 2; display: flex; flex-direction: column; gap: 0.75rem;
+
+
+  min-height: 0;
+
+
+}
+
+
+.translation-result {
+
+
+  flex: 3; display: flex; flex-direction: column; gap: 0.75rem;
+
+
+  min-height: 0; overflow: auto;
+
+
+}
+
+
+.input-section textarea {
+
+
+  flex: 1; width: 100%;
+
+
+  background: var(--paper);
+
+
+  border: none;
+
+
+  box-shadow: var(--shadow-sm);
+
+
+  border-radius: var(--radius);
+
+
+  padding: 1rem 1.2rem;
+
+
+  font-size: 1.15rem; line-height: 1.7;
+
+
+  color: var(--text-main);
+
+
+  font-family: var(--font-serif);
+
+
+  resize: vertical;
+
+
+  outline: none;
+
+
+  transition: box-shadow 0.2s var(--ease-out);
+
+
+}
+
+
+.input-section textarea:focus {
+
+
+  box-shadow: 0 0 0 2px var(--emerald-subtle), var(--shadow-md);
+
+
+}
+
+
+.input-section textarea::placeholder {
+
+
+  color: var(--text-muted); font-family: var(--font-sans); font-size: 0.85rem;
+
+
+}
+
+
+
+
+
+.input-controls {
+
+
+  display: flex; align-items: center; gap: 0.75rem;
+
+
+}
+
+
+.lang-select {
+
+
+  display: flex; align-items: center; gap: 0.35rem;
+
+
+}
+
+
+.lang-select select {
+
+
+  appearance: none; -webkit-appearance: none;
+
+
+  background: var(--paper);
+
+
+  border: 1px solid var(--rule);
+
+
+  border-radius: var(--radius-sm);
+
+
+  padding: 0.4rem 1.8rem 0.4rem 0.6rem;
+
+
+  font-size: 0.75rem; color: var(--text-secondary);
+
+
+  cursor: pointer;
+
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23888'/%3E%3C/svg%3E");
+
+
+  background-repeat: no-repeat;
+
+
+  background-position: right 0.5rem center;
+
+
+  outline: none;
+
+
+  max-width: 14rem;
+
+
+}
+
+
+.lang-select select:focus { border-color: var(--emerald); }
+
+
+.lang-arrow { font-size: 0.7rem; color: var(--text-muted); }
+
+
+
+
+
+.btn-row { display: flex; gap: 0.5rem; margin-left: auto; }
+
+
+.btn {
+
+
+  padding: 0.45rem 1.2rem; font-size: 0.78rem; font-weight: 500;
+
+
+  border: none; border-radius: var(--radius-sm); cursor: pointer;
+
+
+  transition: all 0.2s var(--ease-out);
+
+
+  letter-spacing: 0.03em;
+
+
+}
+
+
+.btn-primary {
+
+
+  background: #99806C; color: #DECBA1;
+
+
+}
+
+
+.btn-primary:hover { background: #A8907E; }
+
+
+.btn-primary:active { transform: scale(0.97); }
+
+
+.btn-ghost {
+
+
+  background: transparent; color: var(--text-tertiary);
+
+
+}
+
+
+.btn-ghost:hover { color: var(--text-secondary); }
+
+
+
+
+
+/* Translation result sub-elements */
+
+
+.result-header {
+
+
+  font-size: 0.62rem; color: var(--text-muted);
+
+
+  text-transform: uppercase; letter-spacing: 0.08em;
+
+
+}
+
+
+.result-text {
+
+
+  font-family: var(--font-serif);
+
+
+  font-size: 1.5rem; font-weight: 600;
+
+
+  color: var(--text-main);
+
+
+  line-height: 1.6;
+
+
+  padding: 1.5rem 0;
+
+
+  border-bottom: 2px solid var(--rule);
+
+
+  border-top: 2px solid var(--rule-light);
+
+
+}
+
+
+.source-text {
+
+
+  font-size: 0.82rem; color: var(--text-tertiary);
+
+
+  font-style: italic; font-family: var(--font-display);
+
+
+  margin-top: 0;
+
+
+}
+
+
+
+
+
+.empty-state {
+
+
+  flex: 1; display: flex; align-items: center; justify-content: center;
+
+
+  color: var(--text-muted); font-size: 0.85rem;
+
+
+  font-family: var(--font-display); font-style: italic;
+
+
+}
+
+
+
+
+
+/* ===== RIGHT COLUMN —CICADA Dynamic Model ===== */
+
+
+.col-right {
+
+
+  display: flex; flex-direction: column; gap: 1rem;
+
+
+  padding-top: 1.5rem; overflow-y: auto;
+
+
+}
+
+
+.section-title {
+
+
+  font-size: 0.62rem; color: var(--text-muted);
+
+
+  text-transform: uppercase; letter-spacing: 0.08em;
+
+
+  display: flex; align-items: center; gap: 0.5rem;
+
+
+}
+
+
+.section-title .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--emerald); }
+
+
+
+
+
+/* Flow indicator */
+
+
+.flow-line {
+
+
+  display: flex; align-items: center; gap: 0.4rem;
+
+
+  padding: 0.2rem 0;
+
+
+}
+
+
+.flow-step {
+
+
+  font-size: 0.55rem; padding: 0.15rem 0.5rem; border-radius: var(--radius-sm);
+
+
+  font-family: var(--font-mono); letter-spacing: 0.03em;
+
+
+}
+
+
+.flow-step.flow-cicada { background: var(--emerald-subtle); color: var(--tea-brown-light); }
+
+
+.flow-step.flow-paradigm { background: oklch(92% 0.04 70); color: oklch(35% 0.07 70); }
+
+
+.flow-step.flow-phrase { background: oklch(92% 0.04 250); color: oklch(35% 0.07 250); }
+
+
+.flow-arrow { color: var(--text-muted); font-size: 0.6rem; }
+
+
+
+
+
+/* CICADA word card */
+
+
+.word-card {
+
+
+  background: var(--paper);
+
+
+  box-shadow: var(--shadow-sm);
+
+
+  border-radius: var(--radius);
+
+
+  padding: 1rem 1.1rem 0.9rem;
+
+
+  display: flex; flex-direction: column; gap: 0.5rem;
+
+
+  border-left: 3px solid var(--emerald);
+
+
+  transition: box-shadow 0.25s var(--ease-out);
+
+
+}
+
+
+.word-card:hover { box-shadow: var(--shadow-md); }
+
+
+
+
+
+/* Paradigm fallback card */
+
+
+.paradigm-card {
+
+
+  background: oklch(98% 0.006 80);
+
+
+  box-shadow: var(--shadow-sm);
+
+
+  border-radius: var(--radius);
+
+
+  padding: 0.9rem 1.1rem 0.8rem;
+
+
+  display: flex; flex-direction: column; gap: 0.4rem;
+
+
+  border-left: 3px solid oklch(65% 0.08 70);
+
+
+  transition: box-shadow 0.25s var(--ease-out);
+
+
+}
+
+
+.paradigm-card:hover { box-shadow: var(--shadow-md); }
+
+
+.paradigm-badge {
+
+
+  font-size: 0.52rem; padding: 0.1rem 0.45rem; border-radius: var(--radius-sm);
+
+
+  background: oklch(88% 0.05 70); color: oklch(30% 0.06 70);
+
+
+  font-family: var(--font-mono); letter-spacing: 0.03em;
+
+
+  align-self: flex-start;
+
+
+}
+
+
+.paradigm-note {
+
+
+  font-size: 0.62rem; color: var(--text-tertiary);
+
+
+  font-style: italic; line-height: 1.5;
+
+
+  padding: 0.4rem 0.5rem;
+
+
+  background: oklch(95% 0.005 80);
+
+
+  border-radius: var(--radius-sm);
+
+
+}
+
+
+.paradigm-header {
+
+
+  display: flex; align-items: baseline; gap: 0.4rem;
+
+
+}
+
+
+.paradigm-source {
+
+
+  font-family: var(--font-display); font-size: 1.1rem;
+
+
+  font-weight: 600; color: var(--text-main);
+
+
+  font-style: italic;
+
+
+}
+
+
+.paradigm-arrow {
+
+
+  font-size: 0.85rem; color: var(--text-muted);
+
+
+}
+
+
+.paradigm-target {
+
+
+  font-family: var(--font-serif); font-size: 1.3rem;
+
+
+  font-weight: 700; color: oklch(40% 0.07 70);
+
+
+}
+
+
+.paradigm-meta {
+
+
+  display: flex; gap: 0.3rem; flex-wrap: wrap;
+
+
+}
+
+
+.paradigm-meta span {
+
+
+  font-size: 0.55rem; padding: 0.12rem 0.45rem;
+
+
+  border-radius: var(--radius-sm);
+
+
+  background: oklch(90% 0.04 70);
+
+
+  color: oklch(32% 0.06 70);
+
+
+  font-family: var(--font-sans);
+
+
+}
+
+
+
+
+
+.word-header {
+
+
+  display: flex; align-items: baseline; gap: 0.5rem;
+
+
+}
+
+
+.word-source {
+
+
+  font-family: var(--font-display); font-size: 1.3rem;
+
+
+  font-weight: 600; color: var(--text-main);
+
+
+  font-style: italic;
+
+
+}
+
+
+.word-arrow {
+
+
+  font-size: 1rem; color: var(--text-muted);
+
+
+}
+
+
+.word-target {
+
+
+  font-family: var(--font-serif); font-size: 1.6rem;
+
+
+  font-weight: 700; color: var(--tea-brown-dark);
+
+
+}
+
+
+
+
+
+.word-meta {
+
+
+  display: flex; gap: 0.4rem; flex-wrap: wrap;
+
+
+}
+
+
+.word-meta span {
+
+
+  font-size: 0.58rem; padding: 0.15rem 0.5rem;
+
+
+  border-radius: var(--radius-sm);
+
+
+  background: var(--emerald-subtle);
+
+
+  color: var(--tea-brown-light);
+
+
+  font-family: var(--font-mono);
+
+
+  letter-spacing: 0.03em;
+
+
+}
+
+
+
+
+
+/* Route reason */
+
+
+.route-note {
+
+
+  font-size: 0.65rem; color: var(--text-tertiary);
+
+
+  font-style: italic; line-height: 1.5;
+
+
+  padding: 0.5rem 0.6rem;
+
+
+  background: var(--cream-warm);
+
+
+  border-left: 2px solid var(--rule);
+
+
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+
+
+}
+
+
+
+
+
+/* Semantic atoms */
+
+
+.atoms-cloud {
+
+
+  display: flex; flex-wrap: wrap; gap: 0.35rem;
+
+
+  margin-top: 0.2rem;
+
+
+}
+
+
+.atom-tag {
+
+
+  font-size: 0.62rem; padding: 0.2rem 0.55rem;
+
+
+  border-radius: var(--radius-sm);
+
+
+  font-family: var(--font-display); font-style: italic; font-weight: 500;
+
+
+  color: oklch(30% 0.02 120);
+
+
+}
+
+
+.atom-tag:nth-child(5n+1) { background: oklch(92% 0.06 250); color: oklch(35% 0.08 250); }
+
+
+.atom-tag:nth-child(5n+2) { background: oklch(92% 0.06 10);  color: oklch(35% 0.08 10); }
+
+
+.atom-tag:nth-child(5n+3) { background: oklch(93% 0.06 80);  color: oklch(35% 0.08 80); }
+
+
+.atom-tag:nth-child(5n+4) { background: oklch(92% 0.05 155); color: oklch(35% 0.07 155); }
+
+
+.atom-tag:nth-child(5n+0) { background: oklch(92% 0.05 300); color: oklch(35% 0.07 300); }
+
+
+
+
+
+/* Classical expression */
+
+
+.classical-block {
+
+
+  margin-top: 0.3rem;
+
+
+  padding: 0.7rem 0.8rem;
+
+
+  background: var(--cream-warm);
+
+
+  border-radius: var(--radius-sm);
+
+
+  font-family: var(--font-calligraphy);
+
+
+  font-size: 0.9rem; line-height: 1.8;
+
+
+  color: oklch(30% 0.04 80);
+
+
+  letter-spacing: 0.04em;
+
+
+  border-left: 2px solid oklch(80% 0.04 80);
+
+
+}
+
+
+
+
+
+/* Sentence context with expression highlights */
+
+
+.sentence-context {
+
+
+  background: var(--paper);
+
+
+  border-radius: var(--radius);
+
+
+  padding: 0.9rem 1.1rem;
+
+
+  font-family: var(--font-serif);
+
+
+  font-size: 0.95rem; line-height: 2;
+
+
+  color: var(--text-main);
+
+
+  box-shadow: var(--shadow-sm);
+
+
+  word-break: break-all;
+
+
+}
+
+
+.sentence-context .expr-hl {
+
+
+  padding: 0.1rem 0.3rem; border-radius: 2px;
+
+
+  font-weight: 600; cursor: default;
+
+
+  transition: filter 0.15s;
+
+
+}
+
+
+.sentence-context .expr-hl:hover { filter: brightness(0.92); }
+
+
+.expr-hl.hl-cicada {
+
+
+  background: var(--emerald-subtle);
+
+
+  color: oklch(35% 0.08 155);
+
+
+  border-bottom: 2px solid var(--emerald);
+
+
+}
+
+
+.expr-hl.hl-paradigm {
+
+
+  background: oklch(90% 0.05 70);
+
+
+  color: oklch(32% 0.07 70);
+
+
+  border-bottom: 2px solid oklch(65% 0.08 70);
+
+
+}
+
+
+.expr-hl.hl-phrase {
+
+
+  background: oklch(92% 0.04 250);
+
+
+  color: oklch(35% 0.08 250);
+
+
+  border-bottom: 2px solid oklch(55% 0.10 250);
+
+
+}
+
+
+.expr-hl.hl-drift {
+
+
+  background: oklch(92% 0.06 30);
+
+
+  color: oklch(30% 0.07 25);
+
+
+  border-bottom: 2px dashed oklch(55% 0.10 25);
+
+
+  font-style: italic;
+
+
+}
+
+
+
+
+
+/* Phrase / multi-word expression card */
+
+
+.phrase-card {
+
+
+  background: oklch(98.5% 0.004 250);
+
+
+  box-shadow: var(--shadow-sm);
+
+
+  border-radius: var(--radius);
+
+
+  padding: 0.85rem 1.1rem 0.75rem;
+
+
+  display: flex; flex-direction: column; gap: 0.35rem;
+
+
+  border-left: 3px solid oklch(58% 0.10 250);
+
+
+  transition: box-shadow 0.25s var(--ease-out);
+
+
+}
+
+
+.phrase-card:hover { box-shadow: var(--shadow-md); }
+
+
+.phrase-badge {
+
+
+  font-size: 0.52rem; padding: 0.1rem 0.45rem; border-radius: var(--radius-sm);
+
+
+  background: oklch(88% 0.05 250); color: oklch(32% 0.07 250);
+
+
+  font-family: var(--font-mono); letter-spacing: 0.03em;
+
+
+  align-self: flex-start;
+
+
+}
+
+
+.phrase-header {
+
+
+  display: flex; align-items: baseline; gap: 0.4rem;
+
+
+}
+
+
+.phrase-source {
+
+
+  font-family: var(--font-display); font-size: 1.05rem;
+
+
+  font-weight: 600; color: var(--text-main);
+
+
+  font-style: italic;
+
+
+}
+
+
+.phrase-arrow {
+
+
+  font-size: 0.8rem; color: var(--text-muted);
+
+
+}
+
+
+.phrase-target {
+
+
+  font-family: var(--font-serif); font-size: 1.2rem;
+
+
+  font-weight: 700; color: oklch(35% 0.08 250);
+
+
+}
+
+
+.phrase-apl {
+
+
+  font-size: 0.72rem; font-style: italic;
+
+
+  color: var(--text-tertiary); margin-left: 0.4rem;
+
+
+}
+
+
+.phrase-meta {
+
+
+  display: flex; gap: 0.3rem; flex-wrap: wrap;
+
+
+}
+
+
+.phrase-meta span {
+
+
+  font-size: 0.55rem; padding: 0.12rem 0.45rem;
+
+
+  border-radius: var(--radius-sm);
+
+
+  background: oklch(90% 0.04 250);
+
+
+  color: oklch(30% 0.06 250);
+
+
+  font-family: var(--font-sans);
+
+
+}
+
+
+.phrase-note {
+
+
+  font-size: 0.6rem; color: var(--text-tertiary);
+
+
+  font-style: italic; line-height: 1.5;
+
+
+  padding: 0.35rem 0.45rem;
+
+
+  background: oklch(96% 0.004 250);
+
+
+  border-radius: var(--radius-sm);
+
+
+}
+
+
+
+
+
+/* Back-translation drift notice */
+
+
+.drift-notice {
+
+
+  font-size: 0.7rem; color: var(--text-main);
+
+
+  background: oklch(97% 0.01 25);
+
+
+  border-radius: var(--radius-sm);
+
+
+  padding: 0.55rem 0.8rem;
+
+
+  margin-top: 0.5rem;
+
+
+  box-shadow: var(--shadow-sm);
+
+
+  word-break: break-all;
+
+
+}
+
+
+.drift-orig {
+
+
+  color: var(--tea-brown-dark); font-weight: 600;
+
+
+}
+
+
+.drift-back {
+
+
+  color: oklch(45% 0.07 25); font-style: italic;
+
+
+}
+
+
+
+
+
+/* Drift card (dynamic discovery) */
+
+
+.drift-card {
+
+
+  background: oklch(98% 0.008 25);
+
+
+  box-shadow: var(--shadow-sm);
+
+
+  border-radius: var(--radius);
+
+
+  padding: 0.85rem 1.1rem 0.75rem;
+
+
+  display: flex; flex-direction: column; gap: 0.35rem;
+
+
+  border-left: 3px dashed oklch(50% 0.10 25);
+
+
+  transition: box-shadow 0.25s var(--ease-out);
+
+
+}
+
+
+.drift-card:hover { box-shadow: var(--shadow-md); }
+
+
+.drift-badge {
+
+
+  font-size: 0.52rem; padding: 0.1rem 0.45rem; border-radius: var(--radius-sm);
+
+
+  background: oklch(88% 0.05 25); color: oklch(30% 0.06 25);
+
+
+  font-family: var(--font-mono); letter-spacing: 0.03em;
+
+
+  align-self: flex-start;
+
+
+}
+
+
+.drift-header {
+
+
+  display: flex; align-items: baseline; gap: 0.4rem;
+
+
+}
+
+
+.drift-source {
+
+
+  font-family: var(--font-display); font-size: 1.05rem;
+
+
+  font-weight: 600; color: var(--text-main);
+
+
+  font-style: italic;
+
+
+}
+
+
+.drift-arrow {
+
+
+  font-size: 0.8rem; color: var(--text-muted);
+
+
+}
+
+
+.drift-target {
+
+
+  font-family: var(--font-sans); font-size: 1rem;
+
+
+  font-weight: 700; color: oklch(35% 0.07 25);
+
+
+}
+
+
+.drift-meta {
+
+
+  display: flex; gap: 0.3rem; flex-wrap: wrap;
+
+
+}
+
+
+.drift-meta span {
+
+
+  font-size: 0.55rem; padding: 0.12rem 0.45rem;
+
+
+  border-radius: var(--radius-sm);
+
+
+  background: oklch(90% 0.04 25);
+
+
+  color: oklch(28% 0.05 25);
+
+
+  font-family: var(--font-sans);
+
+
+}
+
+
+.drift-note {
+
+
+  font-size: 0.6rem; color: var(--text-tertiary);
+
+
+  font-style: italic; line-height: 1.5;
+
+
+  padding: 0.35rem 0.45rem;
+
+
+  background: oklch(96% 0.005 25);
+
+
+  border-radius: var(--radius-sm);
+
+
+}
+
+
+
+
+
+.empty-cicada {
+
+
+  text-align: center; padding: 3rem 1rem;
+
+
+  color: var(--text-muted); font-size: 0.78rem;
+
+
+  font-family: var(--font-display); font-style: italic;
+
+
+  line-height: 1.8;
+
+
+}
+
+
+
+
+
+/* Unified CICADA box */
+
+
+.cicada-unified {
+
+
+  background: var(--paper);
+
+
+  box-shadow: var(--shadow-sm);
+
+
+  border-radius: var(--radius);
+
+
+  padding: 1.2rem;
+
+
+  display: flex; flex-direction: column; gap: 0.8rem;
+
+
+}
+
+
+.cicada-box-header {
+
+
+  font-size: 0.62rem; color: var(--text-muted);
+
+
+  text-transform: uppercase; letter-spacing: 0.08em;
+
+
+  padding-bottom: 0.5rem;
+
+
+  border-bottom: 1px solid var(--rule-light);
+
+
+}
+
+
+
+
+
+/* CICADA enhance (left side) */
+
+
+.cicada-enhance-header {
+
+
+  font-size: 0.6rem; color: var(--text-muted);
+
+
+  text-transform: uppercase; letter-spacing: 0.06em;
+
+
+  padding-top: 0.8rem; margin-bottom: 0.5rem;
+
+
+  border-top: 1px solid var(--rule-light);
+
+
+}
+
+
+.cicada-enhance-list { display: flex; flex-direction: column; gap: 0.35rem; }
+
+
+.cicada-enhance-item {
+
+
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.35rem;
+
+
+  padding: 0.3rem 0.5rem; background: var(--cream-warm);
+
+
+  border-radius: var(--radius-sm); font-size: 0.7rem;
+
+
+}
+
+
+.ce-lemma { font-family: var(--font-serif); font-weight: 600; color: var(--tea-brown-dark); }
+
+
+.ce-arrow { font-size: 0.65rem; color: var(--text-muted); }
+
+
+.ce-target { font-family: var(--font-display); font-weight: 600; color: var(--text-main); font-style: italic; }
+
+
+.ce-apl { font-size: 0.62rem; font-style: italic; color: var(--text-tertiary); margin-left: 0.3rem; }
+
+
+.cicada-dict-item { opacity: 0.85; }
+
+
+.ce-dict-tag {
+
+
+  background: var(--sand-subtle); color: var(--tea-brown-dark);
+
+
+}
+
+
+.ce-tag {
+
+
+  font-size: 0.55rem; padding: 0.08rem 0.35rem; border-radius: var(--radius-sm);
+
+
+  background: var(--emerald-subtle); color: var(--emerald);
+
+
+  font-family: var(--font-mono); letter-spacing: 0.02em;
+
+
+}
+
+
+.ce-tag.etymon-tag { background: oklch(94% 0.04 70); color: oklch(35% 0.07 70); }
+
+
+.ce-atoms {
+
+
+  font-size: 0.55rem; color: var(--text-tertiary);
+
+
+  font-family: var(--font-mono); letter-spacing: 0.02em;
+
+
+}
+
+
+.ce-note {
+
+
+  width: 100%; font-size: 0.58rem; color: var(--text-tertiary);
+
+
+  font-style: italic; padding-top: 0.15rem;
+
+
+}
+
+
+
+
+
+/* Standard paradigm (left side) */
+
+
+.paradigm-section {
+
+
+  margin-top: 1rem; padding-top: 0.8rem;
+
+
+  border-top: 1px solid var(--rule-light);
+
+
+}
+
+
+.paradigm-header {
+
+
+  font-size: 0.62rem; color: var(--text-muted);
+
+
+  text-transform: uppercase; letter-spacing: 0.08em;
+
+
+  margin-bottom: 0.6rem;
+
+
+}
+
+
+.paradigm-zh {
+
+
+  font-size: 0.82rem; color: var(--text-tertiary);
+
+
+  font-style: italic; font-family: var(--font-display);
+
+
+  margin-top: 0;
+
+
+}
+
+
+.pv-term {
+
+
+  border-bottom: 1px dotted var(--rule);
+
+
+  cursor: help;
+
+
+  color: var(--text-tertiary);
+
+
+}
+
+
+.paradigm-en {
+
+
+  font-family: var(--font-serif);
+
+
+  font-size: 1.5rem; font-weight: 600;
+
+
+  color: var(--text-main);
+
+
+  line-height: 1.6;
+
+
+  padding: 1.5rem 0;
+
+
+  border-bottom: 2px solid var(--rule);
+
+
+  border-top: 2px solid var(--rule-light);
+
+
+}
+
+
+
+
+
+/* Loading */
+
+
+.loading-indicator {
+
+
+  display: flex; align-items: center; gap: 0.5rem;
+
+
+  color: var(--text-muted); font-size: 0.78rem;
+
+
+}
+
+
+.spinner {
+
+
+  width: 14px; height: 14px;
+
+
+  border: 2px solid var(--rule);
+
+
+  border-top-color: var(--emerald);
+
+
+  border-radius: 50%;
+
+
+  animation: spin 0.6s linear infinite;
+
+
+}
+
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+
+
+
+
+/* Latency */
+
+
+.latency {
+
+
+  font-size: 0.58rem; color: var(--text-muted);
+
+
+  text-align: right; padding: 0.25rem 0;
+
+
+  font-family: var(--font-mono);
+
+
+}
+
+
+
+
+
+/* ===== FOOTER ===== */
+
+
+.app-footer {
+
+
+  padding: 0.5rem 2rem;
+
+
+  border-top: 1px solid var(--rule-light);
+
+
+  display: flex; align-items: center; justify-content: space-between;
+
+
+  font-size: 0.58rem; color: var(--text-muted);
+
+
+  font-family: var(--font-mono);
+
+
+}
+
+
+
+
+
+/* Animations */
+
+
+@keyframes fadeIn {
+
+
+  from { opacity: 0; transform: translateY(6px); }
+
+
+  to   { opacity: 1; transform: translateY(0); }
+
+
+}
+
+
+.fade-in { animation: fadeIn 0.35s var(--ease-out) both; }
+
+
+
+
+
+@media (prefers-reduced-motion) {
+
+
+  .fade-in { animation: none; }
+
+
+  .spinner { animation: none; }
+
+
+}
+
+
+.cicada-divider { border: none; border-top: 1px solid var(--rule); margin: 1.2rem 0 0.8rem; opacity: 0.6; }
+
+
+
+/* API Settings Panel */
+#api-settings-panel {
+  display: none;
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.6); z-index: 1000;
+  justify-content: center; align-items: center;
+}
+#api-settings-panel.active { display: flex; }
+.api-settings-dialog {
+  background: #1a1a2e; border: 1px solid #333; border-radius: 12px;
+  padding: 24px; width: 460px; max-width: 90vw;
+}
+.api-settings-dialog h3 { margin: 0 0 16px 0; color: #e0e0e0; font-size: 1.1rem; }
+.api-mode-option {
+  display: block; padding: 10px 14px; margin: 6px 0; border: 1px solid #333;
+  border-radius: 8px; cursor: pointer; color: #ccc; transition: all 0.2s;
+}
+.api-mode-option:hover { border-color: #666; }
+.api-mode-option.selected { border-color: #7c8aff; background: rgba(124,138,255,0.1); }
+.api-mode-option input { margin-right: 8px; }
+.api-mode-option .desc { display: block; font-size: 0.75rem; color: #888; margin-top: 2px; }
+.api-input-row { margin-top: 14px; display: none; }
+.api-input-row.active { display: block; }
+.api-input-row label { display: block; font-size: 0.8rem; color: #aaa; margin-bottom: 4px; }
+.api-input-row input {
+  width: 100%; padding: 8px 12px; background: #0d0d1a; border: 1px solid #333;
+  border-radius: 6px; color: #e0e0e0; font-size: 0.85rem; box-sizing: border-box;
+}
+.api-input-row input:focus { border-color: #7c8aff; outline: none; }
+.api-settings-actions { margin-top: 18px; display: flex; gap: 8px; justify-content: flex-end; }
+.api-settings-actions button {
+  padding: 8px 18px; border-radius: 6px; border: none; cursor: pointer; font-size: 0.85rem;
+}
+.api-btn-save { background: #7c8aff; color: #fff; }
+.api-btn-cancel { background: #333; color: #ccc; }
+.api-btn-reset { background: transparent; color: #888; border: 1px solid #444 !important; }
+.api-status { font-size: 0.7rem; margin-left: 8px; color: #888; }
+.api-status.ok { color: #4caf50; }
+.api-status.err { color: #f44336; }
+#api-gear-btn {
+  background: none; border: 1px solid transparent; color: #888; cursor: pointer;
+  font-size: 1.1rem; padding: 4px 6px; border-radius: 4px; transition: all 0.2s;
+  position: relative; top: 1px;
+}
+#api-gear-btn:hover { color: #ccc; border-color: #444; }
+#api-gear-btn.configured { color: #7c8aff; }
+
+
+
+/* LLM Polisher section */
+.api-polish-section {
+  margin-top: 14px; padding-top: 14px; border-top: 1px solid #333;
+}
+.api-polish-section h4 {
+  margin: 0 0 8px 0; color: #ccc; font-size: 0.85rem; font-weight: normal;
+}
+.api-polish-section h4 .badge { font-size: 0.65rem; color: #7c8aff; border: 1px solid #7c8aff; border-radius: 3px; padding: 1px 5px; margin-left: 6px; }
+.api-polish-row { display: flex; gap: 6px; align-items: center; margin-top: 4px; flex-wrap: wrap; }
+.api-polish-row select {
+  background: #0d0d1a; border: 1px solid #333; border-radius: 6px;
+  color: #e0e0e0; padding: 7px 10px; font-size: 0.8rem; min-width: 120px;
+}
+.api-polish-row input {
+  flex: 1; min-width: 150px; padding: 7px 10px; background: #0d0d1a;
+  border: 1px solid #333; border-radius: 6px; color: #e0e0e0; font-size: 0.8rem;
+}
+.api-polish-row input:focus, .api-polish-row select:focus {
+  border-color: #7c8aff; outline: none;
+}
+.api-polish-row input::placeholder { color: #555; }
+
+
+
+/* === Etymology Graph Panel === */
+#etymology-panel {
+  position: fixed; top: 0; right: -520px; width: 500px; height: 100vh;
+  background: #0a0a14; border-left: 1px solid #1a1a2e; z-index: 10000;
+  transition: right 0.3s ease; overflow-y: auto; padding: 20px;
+  box-shadow: -4px 0 24px rgba(0,0,0,0.5);
+}
+#etymology-panel.open { right: 0; }
+#etymology-panel h3 {
+  color: #e0e0e0; font-size: 1rem; margin: 0 0 12px 0;
+  display: flex; align-items: center; gap: 8px;
+}
+#etymology-panel h3 .icon { font-size: 1.2rem; }
+#etymology-close {
+  position: absolute; top: 16px; right: 16px; background: none; border: none;
+  color: #666; font-size: 1.2rem; cursor: pointer;
+}
+#etymology-close:hover { color: #e0e0e0; }
+
+#etymology-search {
+  width: 100%; padding: 8px 12px; background: #0d0d1a; border: 1px solid #333;
+  border-radius: 8px; color: #e0e0e0; font-size: 0.85rem; margin-bottom: 8px;
+  box-sizing: border-box;
+}
+#etymology-search:focus { border-color: #7c8aff; outline: none; }
+
+#etymology-suggestions {
+  max-height: 160px; overflow-y: auto; margin-bottom: 10px;
+}
+.etym-suggestion {
+  padding: 6px 10px; cursor: pointer; border-radius: 4px; font-size: 0.8rem;
+  color: #aaa; transition: background 0.15s;
+}
+.etym-suggestion:hover { background: #1a1a2e; color: #e0e0e0; }
+.etym-suggestion .freq { float: right; color: #555; font-size: 0.7rem; }
+.etym-suggestion .lang-tag { color: #7c8aff; font-size: 0.65rem; margin-left: 6px; }
+
+#etymology-graph {
+  width: 100%; min-height: 280px; background: #06060e; border-radius: 10px;
+  border: 1px solid #1a1a2e; overflow: auto; margin-bottom: 10px;
+  position: relative;
+}
+#etymology-graph svg { display: block; }
+
+#etymology-analyze-btn {
+  width: 100%; padding: 8px; background: #1a1a2e; border: 1px solid #333;
+  border-radius: 8px; color: #7c8aff; font-size: 0.8rem; cursor: pointer;
+  transition: all 0.2s; margin-bottom: 10px;
+}
+#etymology-analyze-btn:hover { background: #222240; border-color: #7c8aff; }
+#etymology-analyze-btn:disabled { opacity: 0.4; cursor: default; }
+
+#etymology-info {
+  background: #0d0d1a; border: 1px solid #1a1a2e; border-radius: 8px;
+  padding: 10px; font-size: 0.78rem; color: #aaa; line-height: 1.5;
+  max-height: 200px; overflow-y: auto;
+}
+#etymology-info .etym-title { color: #7c8aff; font-weight: bold; margin-bottom: 4px; }
+#etymology-info .etym-line { margin: 3px 0; padding-left: 8px; border-left: 2px solid #222; }
+#etymology-info .etym-root { color: #ffaa44; }
+#etymology-info .etym-cognate { color: #44ccaa; }
+
+#etymology-memory-stats {
+  display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
+}
+.memory-stat {
+  flex: 1; min-width: 70px; background: #0d0d1a; border: 1px solid #222;
+  border-radius: 6px; padding: 8px; text-align: center;
+}
+.memory-stat .num { font-size: 1.1rem; color: #7c8aff; font-weight: bold; }
+.memory-stat .label { font-size: 0.65rem; color: #555; margin-top: 2px; }
+
+/* Toolbar etymology button */
+#etymology-trigger {
+  position: fixed; right: 16px; top: 50%; transform: translateY(-50%);
+  width: 36px; height: 36px; background: #0d0d1a; border: 1px solid #333;
+  border-radius: 50%; color: #7c8aff; font-size: 1.1rem; cursor: pointer;
+  z-index: 9999; display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+#etymology-trigger:hover { background: #1a1a2e; border-color: #7c8aff; }
+#etymology-trigger.has-data { box-shadow: 0 0 8px rgba(124,138,255,0.3); }
+
+/* Etymology graph tooltips */
+.etym-tooltip {
+  position: absolute; background: #1a1a2e; border: 1px solid #333;
+  border-radius: 6px; padding: 6px 10px; font-size: 0.72rem; color: #e0e0e0;
+  pointer-events: none; z-index: 10001; white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+</style>
+
+
+</head>
+
+
+<body>
+
+
+
+
+
+<header class="app-header">
+
+
+  <div class="logo-area">
+
+
+    <!-- 知了解构蝉形：矢部完整5笔为翼，了口竖框为头，了钩为身 -->
+
+
+    <svg class="logo-svg" viewBox="0 0 36 36" fill="none">
+
+
+      <!-- 矢·丿 左掠 → 左翅 -->
+
+
+      <path d="M14 5 Q8 10 5 20" stroke="oklch(94% 0.005 95)" stroke-width="2" stroke-linecap="round"/>
+
+
+      <!-- 矢·一 上横 -->
+
+
+      <path d="M8 9 Q14 7 20 9" stroke="oklch(94% 0.005 95)" stroke-width="1.4" stroke-linecap="round"/>
+
+
+      <!-- 矢·一 下横 -->
+
+
+      <path d="M10 13 Q14 12 18 13" stroke="oklch(94% 0.005 95 / 0.45)" stroke-width="0.9" stroke-linecap="round"/>
+
+
+      <!-- 矢·丿 中掠 → 翅中脉 -->
+
+
+      <path d="M16 7 Q14 14 10 20" stroke="oklch(94% 0.005 95 / 0.55)" stroke-width="1.2" stroke-linecap="round"/>
+
+
+      <!-- 矢·乀 右掠 → 右翅 -->
+
+
+      <path d="M22 5 Q28 10 31 20" stroke="oklch(94% 0.005 95)" stroke-width="2" stroke-linecap="round"/>
+
+
+      <!-- 口·左竖+顶弧+右竖 → 头壳 -->
+
+
+      <path d="M13 3 L12 6 M13 3 Q18 1 23 3 M23 3 L24 6" stroke="oklch(94% 0.005 95)" stroke-width="1.2" stroke-linecap="round"/>
+
+
+      <!-- 口·双目 -->
+
+
+      <circle cx="15" cy="4.5" r="1.2" fill="oklch(86% 0.08 155)"/>
+
+
+      <circle cx="21" cy="4.5" r="1.2" fill="oklch(86% 0.08 155)"/>
+
+
+      <!-- 了·弯钩 → 蝉身 -->
+
+
+      <path d="M18 7 L18 27 Q18 32 12 29" stroke="oklch(94% 0.005 95)" stroke-width="2" stroke-linecap="round"/>
+
+
+    </svg>
+
+
+    <span class="brand-name">ORIRI</span>
+
+
+    <span class="brand-sub">知了</span>
+
+
+  </div>
+
+
+  <div class="header-right">
+
+
+    <div class="status-indicator">
+
+
+      <span class="status-dot" id="statusDot"></span>
+
+
+      <span id="statusText">ready</span>
+
+
+    </div>
+
+
+    <span class="badge">dual</span>
+
+
+  </div>
+
+
+ <button id="api-gear-btn" title="API 设置" onclick="toggleAPISettings()">&#9881;</button>
+</header>
+
+
+
+
+
+<div class="main-grid">
+
+
+
+
+
+  <!-- LEFT: General Translation -->
+
+
+  <div class="col-left">
+
+
+    <div class="input-section">
+
+
+      <textarea id="inputText" placeholder="输入英文或中文文本...&#10;例: I practice zen meditation every morning and eat sushi for lunch." rows="3"></textarea>
+
+
+      <div class="input-controls">
+
+
+        <div class="lang-select">
+
+
+          <select id="srcLang">
+
+
+            <option value="en">English</option>
+
+
+            <option value="zh">中文</option>
+
+
+            <option value="ja">日本語</option>
+
+
+            <option value="fr">Français</option>
+
+
+            <option value="de">Deutsch</option>
+
+
+            <option value="ko">한국어</option>
+
+
+            <option value="es">Español</option>
+
+
+            <option value="ru">Русский</option>
+
+
+            <option value="ar">العربية</option>
+
+
+            <option value="pt">Português</option>
+
+
+            <option value="it">Italiano</option>
+
+
+            <option value="nl">Nederlands</option>
+
+
+            <option value="pl">Polski</option>
+
+
+          </select>
+
+
+          <span class="lang-arrow">→</span>
+
+
+          <select id="tgtLang"></select>
+
+
+        </div>
+
+
+        <div class="btn-row">
+
+
+          <button class="btn btn-ghost" onclick="clearAll()">清空</button>
+
+
+          <button class="btn btn-primary" onclick="translateText()">翻译</button>
+
+
+        </div>
+
+
+      </div>
+
+
+    </div>
+
+
+
+
+
+    <div class="translation-result" id="leftPanel">
+
+
+      <div class="empty-state">输入文本后点击翻译，结果将在此展示</div>
+
+
+    </div>
+
+
+    <div class="latency" id="latency"></div>
+
+
+  </div>
+
+
+
+
+
+  <!-- Gutter -->
+
+
+  <div class="gutter-v"></div>
+
+
+
+
+
+  <!-- RIGHT: CICADA Dynamic Model -->
+
+
+  <div class="col-right" id="rightPanel">
+
+
+    <div class="section-title">
+
+
+      <span class="dot"></span> CICADA 动态模型 · Dynamic Model
+
+
+    </div>
+
+
+    <div class="flow-line">
+
+
+      <span class="flow-step flow-cicada">词源 / Etymon</span>
+
+
+      <span class="flow-arrow">→</span>
+
+
+      <span class="flow-step flow-paradigm">文化差异 / Cultural</span>
+
+
+      <span class="flow-arrow">→</span>
+
+
+      <span class="flow-step flow-phrase">范式差异 / Paradigm</span>
+
+
+    </div>
+
+
+    <div class="empty-cicada">
+
+
+      输入文本后点击翻译<br>文化词将通过 CICADA 词源图解析<br>未被识别时自动进入范式差异与文化差异识别<br><span style="font-size:0.62rem">Type text, translate · CICADA etymon graph parses cultural words<br>Auto-fallback: paradigm & cultural recognition</span>
+
+
+    </div>
+
+
+  </div>
+
+
+
+
+
+</div>
+
+
+
+
+
+<footer class="app-footer">
+
+
+  <span>DENDYUANN MADE</span>
+
+
+</footer>
+
+
+
+
+
+<script>
+
+
+async function checkHealth() {
+
+
+  try {
+
+
+    const r = await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=en&dt=t&q=ok');
+
+
+    const d = await r.json();
+
+
+    document.getElementById('statusDot').className = 'status-dot';
+
+
+    document.getElementById('statusText').textContent = d.status || 'ready';
+
+
+  } catch(e) {
+
+
+    document.getElementById('statusDot').className = 'status-dot offline';
+
+
+    document.getElementById('statusText').textContent = 'offline';
+
+
+  }
+
+
+}
+
+
+checkHealth();
+
+
+
+
+
+const NAMES_IN = {
+
+
+  zh: { en:'英语',zh:'中文',ja:'日语',fr:'法语',de:'德语',ko:'韩语',es:'西班牙语',ru:'俄语',ar:'阿拉伯语',pt:'葡萄牙语',it:'意大利语',nl:'荷兰语',pl:'波兰语' },
+
+
+  en: { en:'English',zh:'Chinese',ja:'Japanese',fr:'French',de:'German',ko:'Korean',es:'Spanish',ru:'Russian',ar:'Arabic',pt:'Portuguese',it:'Italian',nl:'Dutch',pl:'Polish' },
+
+
+  ja: { en:'英語',zh:'中国語',ja:'日本語',fr:'フランス語',de:'ドイツ語',ko:'韓国語',es:'スペイン語',ru:'ロシア語',ar:'アラビア語',pt:'ポルトガル語',it:'イタリア語',nl:'オランダ語',pl:'ポーランド語' },
+
+
+  fr: { en:'anglais',zh:'chinois',ja:'japonais',fr:'français',de:'allemand',ko:'coréen',es:'espagnol',ru:'russe',ar:'arabe',pt:'portugais',it:'italien',nl:'néerlandais',pl:'polonais' },
+
+
+  de: { en:'Englisch',zh:'Chinesisch',ja:'Japanisch',fr:'Französisch',de:'Deutsch',ko:'Koreanisch',es:'Spanisch',ru:'Russisch',ar:'Arabisch',pt:'Portugiesisch',it:'Italienisch',nl:'Niederländisch',pl:'Polnisch' },
+
+
+  ko: { en:'영어',zh:'중국어',ja:'일본어',fr:'프랑스어',de:'독일어',ko:'한국어',es:'스페인어',ru:'러시아어',ar:'아랍어',pt:'포르투갈어',it:'이탈리아어',nl:'네덜란드어',pl:'폴란드어' },
+
+
+  es: { en:'inglés',zh:'chino',ja:'japonés',fr:'francés',de:'alemán',ko:'coreano',es:'español',ru:'ruso',ar:'árabe',pt:'portugués',it:'italiano',nl:'neerlandés',pl:'polaco' },
+
+
+  ru: { en:'английский',zh:'китайский',ja:'японский',fr:'французский',de:'немецкий',ko:'корейский',es:'испанский',ru:'русский',ar:'арабский',pt:'португальский',it:'итальянский',nl:'нидерландский',pl:'польский' },
+
+
+  ar: { en:'الإنجليزية',zh:'الصينية',ja:'اليابانية',fr:'الفرنسية',de:'الألمانية',ko:'الكورية',es:'الإسبانية',ru:'الروسية',ar:'العربية',pt:'البرتغالية',it:'الإيطالية',nl:'الهولندية',pl:'البولندية' },
+
+
+  pt: { en:'inglês',zh:'chinês',ja:'japonês',fr:'francês',de:'alemão',ko:'coreano',es:'espanhol',ru:'russo',ar:'árabe',pt:'português',it:'italiano',nl:'holandês',pl:'polonês' },
+
+
+  it: { en:'inglese',zh:'cinese',ja:'giapponese',fr:'francese',de:'tedesco',ko:'coreano',es:'spagnolo',ru:'russo',ar:'arabo',pt:'portoghese',it:'italiano',nl:'olandese',pl:'polacco' },
+
+
+  nl: { en:'Engels',zh:'Chinees',ja:'Japans',fr:'Frans',de:'Duits',ko:'Koreaans',es:'Spaans',ru:'Russisch',ar:'Arabisch',pt:'Portugees',it:'Italiaans',nl:'Nederlands',pl:'Pools' },
+
+
+  pl: { en:'angielski',zh:'chiński',ja:'japoński',fr:'francuski',de:'niemiecki',ko:'koreański',es:'hiszpański',ru:'rosyjski',ar:'arabski',pt:'portugalski',it:'włoski',nl:'niderlandzki',pl:'polski' }
+
+
+};
+
+
+
+
+
+const LANG_ORDER = ['en','zh','ja','fr','de','ko','es','ru','ar','pt','it','nl','pl'];
+
+
+
+
+
+const UI_STRINGS = {
+
+
+  zh: { placeholder: '输入中文文本...\n例: 我每天早上练习禅修，午餐吃寿司。', clearBtn: '清空', translateBtn: '翻译' },
+
+
+  en: { placeholder: 'Enter English text...\nEg: I practice zen meditation every morning and eat sushi for lunch.', clearBtn: 'Clear', translateBtn: 'Translate' },
+
+
+  ja: { placeholder: '日本語のテキストを入力...\n例: 私は毎朝座禅を組み、昼食に寿司を食べます。', clearBtn: 'クリア', translateBtn: '翻訳' },
+
+
+  fr: { placeholder: 'Saisissez du texte français...\nEx: Je pratique la méditation zen chaque matin et mange des sushis au déjeuner.', clearBtn: 'Effacer', translateBtn: 'Traduire' },
+
+
+  de: { placeholder: 'Deutschen Text eingeben...\nBsp: Ich meditiere jeden Morgen und esse Sushi zum Mittagessen.', clearBtn: 'Löschen', translateBtn: 'Übersetzen' },
+
+
+  ko: { placeholder: '한국어 텍스트 입력...\n예: 저는 매일 아침 참선을 하고 점심에 초밥을 먹습니다.', clearBtn: '지우기', translateBtn: '번역' },
+
+
+  es: { placeholder: 'Ingrese texto en español...\nEj: Practico meditación zen cada mañana y como sushi en el almuerzo.', clearBtn: 'Limpiar', translateBtn: 'Traducir' },
+
+
+  ru: { placeholder: 'Введите текст на русском...\nПример: Каждое утро я практикую дзен-медитацию и ем суши на обед.', clearBtn: 'Очистить', translateBtn: 'Перевести' },
+
+
+  ar: { placeholder: 'أدخل النص العربي...\nمثال: أمارس التأمل كل صباح وأتناول السوشي على الغداء.', clearBtn: 'مسح', translateBtn: 'ترجمة' },
+
+
+  pt: { placeholder: 'Digite texto em português...\nEx: Pratico meditação zen todas as manhãs e como sushi no almoço.', clearBtn: 'Limpar', translateBtn: 'Traduzir' },
+
+
+  it: { placeholder: 'Inserisci testo italiano...\nEs: Pratico meditazione zen ogni mattina e mangio sushi a pranzo.', clearBtn: 'Cancella', translateBtn: 'Traduci' },
+
+
+  nl: { placeholder: 'Voer Nederlandse tekst in...\nBv: Ik mediteer elke ochtend en eet sushi als lunch.', clearBtn: 'Wissen', translateBtn: 'Vertalen' },
+
+
+  pl: { placeholder: 'Wpisz tekst po polsku...\nNp: Każdego ranka medytuję i jem sushi na lunch.', clearBtn: 'Wyczyść', translateBtn: 'Tłumacz' }
+
+
+};
+
+
+
+
+
+function rebuildTgtLang(srcCode) {
+
+
+  const sel = document.getElementById('tgtLang');
+
+
+  if (!sel) return;
+
+
+  const prev = sel.value;
+
+
+  const nameMap = NAMES_IN[srcCode] || NAMES_IN['en'];
+
+
+  sel.innerHTML = LANG_ORDER.map(function(code) {
+
+
+    return '<option value="' + code + '">' + (nameMap[code] || code) + '</option>';
+
+
+  }).join('');
+
+
+  sel.value = (prev && nameMap[prev]) ? prev : LANG_ORDER[0];
+
+
+}
+
+
+
+
+
+function updateUILanguage(srcCode) {
+
+
+  var ui = UI_STRINGS[srcCode] || UI_STRINGS['en'];
+
+
+  document.getElementById('inputText').placeholder = ui.placeholder;
+
+
+  var btns = document.querySelectorAll('.btn-row button');
+
+
+  if (btns.length >= 2) {
+
+
+    btns[0].textContent = ui.clearBtn;
+
+
+    btns[1].textContent = ui.translateBtn;
+
+
+  }
+
+
+}
+
+
+
+
+
+rebuildTgtLang('en');
+
+
+updateUILanguage('en');
+
+
+document.getElementById('srcLang').addEventListener('change', function() {
+
+
+  rebuildTgtLang(this.value);
+
+
+  updateUILanguage(this.value);
+
+
+});
+
+
+
+
+
+// Double-Enter shortcut: translate
+
+
+let lastEnterTime = 0;
+
+
+document.getElementById('inputText').addEventListener('keydown', function(e) {
+
+
+  if (e.key === 'Enter' && !e.shiftKey) {
+
+
+    var now = Date.now();
+
+
+    if (now - lastEnterTime < 500) {
+
+
+      e.preventDefault();
+
+
+      translateText();
+
+
+    }
+
+
+    lastEnterTime = now;
+
+
+  }
+
+
+});
+
+
+
+
+
+// --- Global Dictionaries ---
+
+
+const PARADIGM_DICT = {
+
+
+  '晓得': { target:'知道', type:'西南官话/吴语', region:'南方方言区', note:'西南官话及吴语中"晓得"等同于普通话"知道"，属方言词汇进入通用口语。' },
+
+
+  '啥': { target:'什么', type:'北方方言/口语', region:'北方方言区', note:'"啥"为"什么"的合音变体，广泛用于北方方言口语中。' },
+
+
+  '咋': { target:'怎么', type:'北方方言/口语', region:'北方方言区', note:'"咋"为"怎么"的合音，东北及华北地区日常高频使用。' },
+
+
+  '俺': { target:'我', type:'北方方言', region:'山东/河南/东北', note:'"俺"为第一人称代词，源于古汉语"卬"，今多用于北方农村地区。' },
+
+
+  '侬': { target:'你', type:'吴语', region:'上海/江浙', note:'"侬"为吴语第二人称代词，保留古汉语遗存。' },
+
+
+  '冇': { target:'没有', type:'粤语/客家/湘语', region:'华南地区', note:'"冇"=有+缺笔，粤语及客家话中表"没有"，字形为方言自创合体字。' },
+
+
+  '恁': { target:'那么/这样', type:'中原官话', region:'河南/安徽', note:'"恁"在中原官话中作程度副词，相当于"那么"。' },
+
+
+  '嗰': { target:'那', type:'粤语', region:'广东/香港', note:'粤语指示代词，相当于"那"。' },
+
+
+  '好': { target:'很', type:'口语程度副词', region:'全国通用', en:'very', note:'"好"在口语中作程度副词，修饰后接形容词/动词，相当于"很/非常"。仅当后面紧跟形容词或动词时匹配。' }
+
+
+};
+
+
+
+
+
+const PHRASE_DICT = [
+
+
+{ phrase:'好面子', target:'重视体面', type:'惯用语', region:'全国通用', en:'value dignity · care about appearances · be mindful of image · value respectability', note:'"好"(hào)表喜好，"好面子"即过分看重个人颜面和社交评价。' },
+
+
+{ phrase:'爱面子', target:'注重脸面', type:'惯用语', region:'全国通用', en:'care about face', note:'与"好面子"近义，强调主观上珍视个人形象和社会评价。' },
+
+
+{ phrase:'死要面子', target:'极度爱面子', type:'惯用语', region:'全国通用', en:'extreme face-saving', note:'"死要面子活受罪"为上联，形容宁可受苦也不愿丢脸的偏执心态。' },
+
+
+{ phrase:'给面子', target:'赏脸/给脸面', type:'社交用语', region:'全国通用', en:'give face', note:'社交场合中表示尊重对方、不使其难堪的行为。' },
+
+
+{ phrase:'丢面子', target:'丢脸/难堪', type:'社交用语', region:'全国通用', en:'lose face', note:'在众人面前失去尊严和体面，往往是社交场合的重大挫折。' },
+
+
+{ phrase:'没面子', target:'没有脸面', type:'社交用语', region:'全国通用', en:'have no face', note:'感到不被尊重、在社交中处于尴尬或被轻视的状态。' },
+
+
+{ phrase:'要面子', target:'争面子/注重体面', type:'惯用语', region:'全国通用', en:'seek face', note:'主动维护或争取社交尊严，与"好面子"略有不同——更多指向具体事件。' },
+
+
+{ phrase:'撑面子', target:'强撑体面', type:'惯用语', region:'全国通用', en:'keep up appearances', note:'勉强维持表面光鲜，与"打肿脸充胖子"意义相近。' },
+
+
+{ phrase:'讲面子', target:'讲究体面', type:'社交用语', region:'全国通用', en:'be particular about face', note:'在人际交往中注重礼仪和排场，讲究"面子工程"。' },
+
+
+{ phrase:'吃茶', target:'喝茶', type:'吴语/闽语', region:'南方方言区', en:'drink tea', note:'吴语及闽语中"吃茶"即"喝茶"，"吃"可搭配液体。' },
+
+
+{ phrase:'困觉', target:'睡觉', type:'吴语', region:'江浙地区', en:'sleep', note:'吴语"困觉"=睡觉，保留古汉语用法。"困"字本义为倦而闭目。' },
+
+
+{ phrase:'啥子', target:'什么', type:'西南官话', region:'四川/重庆', en:'what', note:'四川方言中"啥子"相当于"什么"，"子"为后缀助词。' },
+
+
+{ phrase:'做啥', target:'干什么', type:'吴语/北方口语', region:'多地区', en:'do what', note:'"做啥"为"做什么"的口语化省略，吴语及北方口语均常用。' },
+
+
+{ phrase:'勿要', target:'不要', type:'吴语', region:'上海/江浙', en:'do not', note:'吴语"勿"表否定，合音通常写作"覅"(fiào)。' },
+
+
+{ phrase:'哪能', target:'怎么', type:'吴语', region:'上海地区', en:'how', note:'上海话"哪能"=怎么/怎么样，使用频率极高的疑问词。' },
+
+
+{ phrase:'无得', target:'没有', type:'客家话/粤语', region:'华南地区', en:'do not have', note:'客家话"无得"即"没有"，粤语中亦有类似用法。' },
+
+
+{ phrase:'做么子', target:'做什么', type:'湘语/西南官话', region:'湖南/湖北', en:'do what', note:'"么子"在湘语中=什么，"做么子"即"做什么"。' },
+
+
+{ phrase:'哪边', target:'哪边/哪里', type:'多地方言', region:'多地区', en:'where', note:'方言疑问词，"哪边"即"哪边/哪里"。' },
+
+
+{ phrase:'莫得', target:'没有', type:'西南官话', region:'四川地区', en:'do not have', note:'四川话"莫得"=没有，与"冇得"同源异形。' },
+
+
+{ phrase:'打圆场', target:'调解/缓和气氛', type:'社交用语', region:'全国通用', en:'mediate', note:'在争执或尴尬时出面调解，使双方都不失面子。' },
+
+
+{ phrase:'下台阶', target:'找台阶下', type:'社交用语', region:'全国通用', en:'find a way out', note:'从尴尬或被动的局面中找机会脱身，与"给面子"呈互补关系。' },
+
+
+{ phrase:'看人脸色', target:'察颜观色/讨好', type:'惯用语', region:'全国通用', en:'read faces', note:'小心揣摩他人情绪以自保或讨好，常含贬义。' },
+
+
+{ phrase:'拍马屁', target:'奉承/谄媚', type:'惯用语', region:'全国通用', en:'flatter', note:'以不真诚的方式讨好上级或有权势者。"拍马"源自蒙古习俗。' },
+
+
+{ phrase:'走后门', target:'托关系/拉关系', type:'惯用语', region:'全国通用', en:'pull strings', note:'通过非正式渠道获取便利，即"找关系"办事。' },
+
+
+{ phrase:'拉关系', target:'套近乎/攀关系', type:'社交用语', region:'全国通用', en:'network', note:'主动建立人际联系以获取利益或便利。' },
+
+
+{ phrase:'套近乎', target:'攀关系/示好', type:'社交用语', region:'全国通用', en:'cozy up', note:'主动接近某人以拉近距离，常含机心但未必恶意。' },
+
+
+{ phrase:'打交道', target:'来往/交往', type:'口语表达', region:'全国通用', en:'deal with', note:'与人或事物发生联系、进行互动。' },
+
+
+{ phrase:'伤脑筋', target:'费心思/头疼', type:'惯用语', region:'全国通用', en:'troublesome', note:'需花费大量心力去思考或处理，常含无奈。' },
+
+
+{ phrase:'钻牛角尖', target:'认死理/固执己见', type:'惯用语', region:'全国通用', en:'stubborn', note:'固执地纠缠于某个细节或念头，不知变通。' },
+
+
+{ phrase:'碰钉子', target:'被拒绝/碰壁', type:'惯用语', region:'全国通用', en:'hit a wall', note:'请求或尝试遭拒绝或冷遇，碰了硬壁。' },
+
+
+{ phrase:'吃哑巴亏', target:'有苦说不出', type:'惯用语', region:'全国通用', en:'swallow a bitter pill', note:'受了损失或委屈却无法或不便声张。' },
+
+
+{ phrase:'管闲事', target:'多管闲事/干预', type:'口语表达', region:'全国通用', en:'meddle', note:'过问他人的事，常含插手不该管之事的贬低语气。' },
+
+
+{ phrase:'说风凉话', target:'冷嘲热讽', type:'惯用语', region:'全国通用', en:'sarcastic remarks', note:'在他人遇到困难时说不痛不痒的风凉话。' },
+
+
+{ phrase:'摆架子', target:'摆谱/耍派头', type:'社交用语', region:'全国通用', en:'put on airs', note:'故意显示自己的身份或地位，以傲示人。' },
+
+
+{ phrase:'看热闹', target:'旁观/凑热闹', type:'口语表达', region:'全国通用', en:'rubberneck', note:'旁观他人的纠纷或糗事，事不关己以取乐。' },
+
+
+{ phrase:'泼冷水', target:'打击/扫兴', type:'惯用语', region:'全国通用', en:'pour cold water', note:'对别人的热情或计划予以打击，使其丧失兴趣或信心。' },
+
+
+{ phrase:'卖关子', target:'故弄玄虚/吊胃口', type:'口语表达', region:'全国通用', en:'keep in suspense', note:'故意不把话说完或不说清楚，以引起对方的好奇。' }
+
+
+];
+
+
+
+
+
+function buildStandardParadigm(text) {
+
+
+  var result = text;
+
+
+  var sorted = PHRASE_DICT.slice().sort(function(a,b){ return b.phrase.length - a.phrase.length; });
+
+
+  for (var i = 0; i < sorted.length; i++) {
+
+
+    if (result.indexOf(sorted[i].phrase) !== -1) {
+
+
+      result = result.replace(sorted[i].phrase, sorted[i].target);
+
+
+    }
+
+
+  }
+
+
+  for (var key in PARADIGM_DICT) {
+
+
+    if (result.indexOf(key) !== -1) {
+
+
+      result = result.replace(key, PARADIGM_DICT[key].target);
+
+
+    }
+
+
+  }
+
+
+  return result;
+
+
+}
+
+
+
+
+
+async function translateText() {
+
+
+  const text = document.getElementById('inputText').value.trim();
+
+
+  if (!text) return;
+
+
+
+
+
+  const src = document.getElementById('srcLang').value;
+
+
+  const tgt = document.getElementById('tgtLang').value;
+
+
+
+
+
+  document.getElementById('leftPanel').innerHTML = '<div class="empty-state"><span class="spinner" style="margin-right:0.5rem"></span>翻译中...</div>';
+
+
+  document.getElementById('latency').textContent = '';
+
+
+
+
+
+  try {
+
+
+    const data = await cicadaTranslate(text, src, tgt);
+
+
+
+
+
+    // Back-translate to detect semantic drift for unknown expressions
+
+
+    var backText = null;
+
+
+    if (data.general_translation && (!data.cicada_annotations || data.cicada_annotations.length === 0)) {
+
+
+      try {
+
+
+        const backData = await cicadaTranslate(data.general_translation, tgt, src);
+        if (backData.general_translation) backText = backData.general_translation;
+
+
+      } catch(e) { /* back-translation optional, ignore failure */ }
+
+
+    }
+
+
+
+
+
+    // Standard paradigm: API annotations first, then dictionary always supplements
+
+
+    var standardChinese = data.text;
+
+
+    var standardData = null;
+
+
+    if (data.cicada_annotations && data.cicada_annotations.length > 0) {
+
+
+      for (var si = data.cicada_annotations.length - 1; si >= 0; si--) {
+
+
+        var sanno = data.cicada_annotations[si];
+
+
+        if (sanno.word && sanno.candidate && sanno.candidate.word) {
+
+
+          standardChinese = standardChinese.replace(sanno.word, sanno.candidate.word);
+
+
+        }
+
+
+      }
+
+
+    }
+
+
+    // Always apply dictionary on top — catches phrases API didn't annotate
+
+
+    standardChinese = buildStandardParadigm(standardChinese);
+
+
+    if (standardChinese !== data.text) {
+
+
+      try {
+
+
+        // Replace dict targets with PHn placeholders — ASCII tokens NMT preserves
+
+
+        var zhForTrans = standardChinese;
+
+
+        var placeholderMap = {};
+
+
+        var targetsSorted = PHRASE_DICT.filter(function(p){ return p.en && standardChinese.indexOf(p.target) !== -1; })
+
+
+          .sort(function(a,b){ return b.target.length - a.target.length; });
+
+
+        for (var ti = 0; ti < targetsSorted.length; ti++) {
+
+
+          var t = targetsSorted[ti];
+
+
+          var firstEn = t.en.split(' · ')[0].trim();
+
+
+          var ph = ' PH' + ti + ' ';
+
+
+          placeholderMap[ph] = ' ' + firstEn + ' ';
+
+
+          while (zhForTrans.indexOf(t.target) !== -1) {
+
+
+            zhForTrans = zhForTrans.replace(t.target, ph);
+
+
+          }
+
+
+        }
+
+
+        const stdData = await cicadaTranslate(zhForTrans, src, tgt);
+
+
+        if (stdData.general_translation) {
+
+
+          var cleaned = stdData.general_translation;
+
+
+          for (var ph in placeholderMap) {
+
+
+            // NMT may alter case, use case-insensitive regex replacement
+
+
+            var escaped = ph.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+
+            cleaned = cleaned.replace(new RegExp(escaped, 'gi'), placeholderMap[ph]);
+
+
+          }
+
+
+          cleaned = cleaned.replace(/  +/g, ' ').trim();
+
+
+          stdData.general_translation = cleaned;
+
+
+          standardData = stdData;
+
+
+        }
+
+
+      } catch(e) { /* optional */ }
+
+
+    }
+
+
+
+
+
+    // Translate target via API — serves as both natural translation and paradigm gloss
+
+
+    var targetToEn = {};
+
+
+    var seen = {};
+
+
+    for (var pi = 0; pi < PHRASE_DICT.length; pi++) {
+
+
+      var p = PHRASE_DICT[pi];
+
+
+      if (data.text.indexOf(p.phrase) === -1) continue;
+
+
+      if (seen[p.target]) continue;
+
+
+      seen[p.target] = true;
+
+
+      try {
+
+
+        var tgtData = await cicadaTranslate(p.target, 'zh', 'en');
+
+
+        if (tgtData.general_translation) targetToEn[p.target] = tgtData.general_translation;
+
+
+      } catch(e) {}
+
+
+    }
+
+
+
+
+
+    renderRight(data, backText, targetToEn);
+
+
+    renderLeft(data, standardChinese, standardData);
+
+
+    document.getElementById('latency').textContent = `${data.latency_ms}ms`;
+
+
+  } catch (e) {
+
+
+    document.getElementById('leftPanel').innerHTML = `<div class="empty-state">错误: ${escapeHtml(e.message)}</div>`;
+
+
+  }
+
+
+}
+
+
+
+
+
+function renderLeft(data, standardChinese, standardData) {
+
+
+  const panel = document.getElementById('leftPanel');
+
+
+  if (!data.general_translation) {
+
+
+    panel.innerHTML = '<div class="empty-state">翻译失败 —当前语言对可能未加载模型</div>';
+
+
+    return;
+
+
+  }
+
+
+  const annos = data.cicada_annotations || [];
+
+
+  let cicadaBlock = '';
+
+
+  if (annos.length > 0) {
+
+
+    const items = annos.map(a => {
+
+
+      const lemma = escapeHtml(a.word || a.lemma || '');
+
+
+      const target = escapeHtml((a.candidate && a.candidate.word) || '');
+
+
+      const etymon = escapeHtml(a.etymon || '');
+
+
+      const convergence = escapeHtml(a.convergence_type || '');
+
+
+      const atoms = (a.semantic_atoms || []).map(s => escapeHtml(s)).join(' · ');
+
+
+      let en = '';
+
+
+      for (let pi = 0; pi < PHRASE_DICT.length; pi++) {
+
+
+        if (PHRASE_DICT[pi].phrase === (a.word || '')) { en = PHRASE_DICT[pi].en || ''; break; }
+
+
+      }
+
+
+      let line = '<div class="cicada-enhance-item">';
+
+
+      line += '<span class="ce-lemma">' + lemma + '</span>';
+
+
+      if (target) line += '<span class="ce-arrow">→</span><span class="ce-target">' + target + '</span>';
+
+
+      if (en) line += '<span class="ce-apl">' + escapeHtml(en) + '</span>';
+
+
+      if (convergence && convergence !== 'none') line += '<span class="ce-tag">' + convergence + '</span>';
+
+
+      if (etymon) line += '<span class="ce-tag etymon-tag">词源: ' + etymon + '</span>';
+
+
+      if (atoms) line += '<span class="ce-atoms">' + atoms + '</span>';
+
+
+      if (a.route_reason) line += '<div class="ce-note">' + escapeHtml(a.route_reason) + '</div>';
+
+
+      line += '</div>';
+
+
+      return line;
+
+
+    }).join('');
+
+
+    cicadaBlock = '\n      <div class="cicada-enhance-header">CICADA 增强 · 文化词解析</div>\n      <div class="cicada-enhance-list">' + items + '</div>\n    ';
+
+
+  }
+
+
+
+
+
+  // Standard paradigm: CICADA words replaced with target candidates
+
+
+  let paradigmBlock = '';
+
+
+  if (standardChinese && standardChinese !== data.text) {
+
+
+    // Annotate standardChinese with target tooltips
+
+
+    let annotatedZH = escapeHtml(standardChinese);
+
+
+    let targetsByLen = PHRASE_DICT.filter(function(p){ return p.en && standardChinese.indexOf(p.target) !== -1; })
+
+
+      .sort(function(a,b){ return b.target.length - a.target.length; });
+
+
+    let usedPositions = [];
+
+
+    for (let ti = 0; ti < targetsByLen.length; ti++) {
+
+
+      let t = targetsByLen[ti];
+
+
+      let idx = annotatedZH.indexOf(escapeHtml(t.target));
+
+
+      let rawIdx = standardChinese.indexOf(t.target);
+
+
+      while (idx !== -1) {
+
+
+        let overlap = false;
+
+
+        for (let ui = 0; ui < usedPositions.length; ui++) {
+
+
+          if (rawIdx < usedPositions[ui].end && rawIdx + t.target.length > usedPositions[ui].start) { overlap = true; break; }
+
+
+        }
+
+
+        if (!overlap) {
+
+
+          usedPositions.push({ start: rawIdx, end: rawIdx + t.target.length });
+
+
+          let escapedTarget = escapeHtml(t.target);
+
+
+          let escapedEn = escapeHtml(t.en).replace(/"/g, '&quot;');
+
+
+          annotatedZH = annotatedZH.replace(escapedTarget, '<span class="pv-term" title="' + escapedEn + '">' + escapedTarget + '</span>');
+
+
+          break;
+
+
+        }
+
+
+        idx = annotatedZH.indexOf(escapeHtml(t.target), idx + 1);
+
+
+        rawIdx = standardChinese.indexOf(t.target, rawIdx + 1);
+
+
+      }
+
+
+    }
+
+
+
+
+
+    paradigmBlock = `
+
+
+      <div class="paradigm-section">
+
+
+        <div class="paradigm-header">CICADA 标准范式 · Paradigm</div>
+
+
+        <div class="paradigm-en">${escapeHtml(standardData && standardData.general_translation || '翻译中…')}</div>
+
+
+        <div class="paradigm-zh">${annotatedZH}</div>
+
+
+      </div>
+
+
+    `;
+
+
+  }
+
+
+
+
+
+  panel.innerHTML = `
+
+
+    <div class="result-header">通用翻译 · NMT</div>
+
+
+    <div class="result-text fade-in">${escapeHtml(data.general_translation)}</div>
+
+
+    <div class="source-text">${escapeHtml(data.text)}</div>
+
+
+    ${cicadaBlock}
+
+
+    ${paradigmBlock}
+
+
+  `;
+
+
+}
+
+
+
+
+
+function renderRight(data, backText, targetToEn) {
+
+
+  const panel = document.getElementById('rightPanel');
+
+
+  const annos = data.cicada_annotations || [];
+
+
+  const srcText = data.text || '';
+
+
+
+
+
+  const BI = {
+
+
+    sectionTitle: 'CICADA 动态模型 · Dynamic Model',
+
+
+    flowCicada:   '词源 / Etymon',
+
+
+    flowParadigm: '文化差异 / Cultural',
+
+
+    flowStructure:'范式差异 / Paradigm',
+
+
+    badgeParadigm:'范式差异 / Paradigm',
+
+
+    badgeStructure:'文化差异 / Cultural',
+
+
+    badgeDrift:   '动态发现 / Drift',
+
+
+    loading:      '正在进入范式差异与文化差异检测 · Probing…',
+
+
+    cicadaMiss:   'CICADA 未识别文化词 · No etymon hit',
+
+
+    cicadaMissed: 'CICADA 未命中 · Missed',
+
+
+    paradigmMiss: '范式差异亦未识别 · No paradigm hit',
+
+
+    noExpr:       '文本中无可识别的方言/区域变体 · No known variant',
+
+
+    noExprBt:     '回译一致，无漂移 · Round-trip stable',
+
+
+    backTranslate:'反向翻译漂移 · Back-translation drift',
+
+
+    driftLabel:   '反向翻译不一致 · Divergent',
+
+
+    driftNote:    '经翻译再回译后未还原为原文，可能存在方言、惯用语或特殊表达 · Round-trip mismatch hints at idiom or dialect.',
+
+
+    dynamicDiscover:'动态发现 · Dynamic',
+
+
+    autoDetect:   '自动检测 · Auto',
+
+
+  };
+
+
+
+
+
+  const flowLineStr = '<div class="cicada-box-header">' + BI.sectionTitle + '</div>';
+
+
+
+
+
+  // --- Helper: detect all expressions (phrases + words) from srcText ---
+
+
+  function detectExpressions(text) {
+
+
+    const hits = [];
+
+
+    // Scan multi-word phrases (longest first)
+
+
+    const sortedPhrases = PHRASE_DICT.sort(function(a,b){ return b.phrase.length - a.phrase.length; });
+
+
+    const usedRanges = [];
+
+
+    for (var pi = 0; pi < sortedPhrases.length; pi++) {
+
+
+      var phrase = sortedPhrases[pi].phrase;
+
+
+      var idx = text.indexOf(phrase);
+
+
+      while (idx !== -1) {
+
+
+        var overlap = false;
+
+
+        for (var ri = 0; ri < usedRanges.length; ri++) {
+
+
+          if (idx < usedRanges[ri].end && idx + phrase.length > usedRanges[ri].start) { overlap = true; break; }
+
+
+        }
+
+
+        if (!overlap) {
+
+
+          hits.push({ text: phrase, info: sortedPhrases[pi], kind: 'phrase', start: idx, end: idx + phrase.length });
+
+
+          usedRanges.push({ start: idx, end: idx + phrase.length });
+
+
+          break;
+
+
+        }
+
+
+        idx = text.indexOf(phrase, idx + 1);
+
+
+      }
+
+
+    }
+
+
+    // Scan single words (paradigm) - all substrings, not just prefixes
+
+
+    var words = text.split(/[，。！？、；：""''（）\s,.!?;:]+/).filter(function(w){ return w.length >= 1; });
+
+
+    var scanned = {};
+
+
+    for (var wi = 0; wi < words.length; wi++) {
+
+
+      var w = words[wi];
+
+
+      // Try all substrings, longest first
+
+
+      for (var wj = w.length; wj >= 1; wj--) {
+
+
+        var found = false;
+
+
+        for (var wk = 0; wk + wj <= w.length; wk++) {
+
+
+          var sub = w.substring(wk, wk + wj);
+
+
+          if (PARADIGM_DICT[sub] && !scanned[sub]) {
+
+
+            scanned[sub] = true;
+
+
+            // find all non-overlapping occurrences in full text
+
+
+            var sidx = text.indexOf(sub);
+
+
+            while (sidx !== -1) {
+
+
+              var sov = false;
+
+
+              for (var sri = 0; sri < usedRanges.length; sri++) {
+
+
+                if (sidx < usedRanges[sri].end && sidx + sub.length > usedRanges[sri].start) { sov = true; break; }
+
+
+              }
+
+
+              if (!sov) {
+
+
+                hits.push({ text: sub, info: PARADIGM_DICT[sub], kind: 'paradigm', start: sidx, end: sidx + sub.length });
+
+
+                usedRanges.push({ start: sidx, end: sidx + sub.length });
+
+
+                found = true;
+
+
+                break;
+
+
+              }
+
+
+              sidx = text.indexOf(sub, sidx + 1);
+
+
+            }
+
+
+            if (found) break;
+
+
+          }
+
+
+        }
+
+
+        if (found) break;
+
+
+      }
+
+
+    }
+
+
+    // Sort by position
+
+
+    hits.sort(function(a,b){ return a.start - b.start; });
+
+
+    return hits;
+
+
+  }
+
+
+
+
+
+  // --- Helper: detect ALL expressions including overlaps (for card listing) ---
+
+
+  function detectAllExpressions(text) {
+
+
+    var seen = {};
+
+
+    var all = [];
+
+
+    var usedRanges = [];
+
+
+    // Phrases — collect usedRanges for overlap detection
+
+
+    for (var i = 0; i < PHRASE_DICT.length; i++) {
+
+
+      var p = PHRASE_DICT[i];
+
+
+      var idx = text.indexOf(p.phrase);
+
+
+      while (idx !== -1) {
+
+
+        var key = p.phrase + '|' + idx;
+
+
+        if (!seen[key]) {
+
+
+          seen[key] = true;
+
+
+          all.push({ text: p.phrase, info: p, kind: 'phrase', start: idx, end: idx + p.phrase.length });
+
+
+          usedRanges.push({ start: idx, end: idx + p.phrase.length });
+
+
+        }
+
+
+        idx = text.indexOf(p.phrase, idx + 1);
+
+
+      }
+
+
+    }
+
+
+    // Paradigm words — scan all substrings in each segmented word, check usedRanges
+
+
+    var words = text.split(/[，。！？、；：""''（）\s,.!?;:]+/).filter(function(w){ return w.length >= 1; });
+
+
+    for (var wi = 0; wi < words.length; wi++) {
+
+
+      var w = words[wi];
+
+
+      for (var wj = w.length; wj >= 1; wj--) {
+
+
+        for (var wk = 0; wk + wj <= w.length; wk++) {
+
+
+          var sub = w.substring(wk, wk + wj);
+
+
+          if (PARADIGM_DICT[sub]) {
+
+
+            var sidx = text.indexOf(sub);
+
+
+            while (sidx !== -1) {
+
+
+              var key = sub + '|' + sidx;
+
+
+              if (!seen[key]) {
+
+
+                // Check overlap with already matched phrases/paradigm words
+
+
+                var sov = false;
+
+
+                for (var sri = 0; sri < usedRanges.length; sri++) {
+
+
+                  if (sidx < usedRanges[sri].end && sidx + sub.length > usedRanges[sri].start) { sov = true; break; }
+
+
+                }
+
+
+                if (!sov) {
+
+
+                  seen[key] = true;
+
+
+                  all.push({ text: sub, info: PARADIGM_DICT[sub], kind: 'paradigm', start: sidx, end: sidx + sub.length });
+
+
+                  usedRanges.push({ start: sidx, end: sidx + sub.length });
+
+
+                }
+
+
+              }
+
+
+              sidx = text.indexOf(sub, sidx + 1);
+
+
+            }
+
+
+          }
+
+
+        }
+
+
+      }
+
+
+    }
+
+
+    all.sort(function(a,b){ return a.start - b.start || b.end - a.end; });
+
+
+    return all;
+
+
+  }
+
+
+
+
+
+  // --- Helper: build sentence context HTML with highlights ---
+
+
+  function buildSentenceContext(text, hits) {
+
+
+    var result = '<div class="sentence-context">';
+
+
+    var pos = 0;
+
+
+    for (var hi = 0; hi < hits.length; hi++) {
+
+
+      var h = hits[hi];
+
+
+      if (h.start > pos) {
+
+
+        result += escapeHtml(text.substring(pos, h.start));
+
+
+      }
+
+
+      var cls = 'hl-' + h.kind;
+
+
+      result += '<span class="expr-hl ' + cls + '" title="' + escapeHtml(h.kind + ': ' + h.text + ' → ' + h.info.target) + '">' + escapeHtml(h.text) + '</span>';
+
+
+      pos = h.end;
+
+
+    }
+
+
+    if (pos < text.length) {
+
+
+      result += escapeHtml(text.substring(pos));
+
+
+    }
+
+
+    result += '</div>';
+
+
+    return result;
+
+
+  }
+
+
+
+
+
+  // --- Helper: build expression card ---
+
+
+  function buildCard(hit, idx) {
+
+
+    var delay = (idx * 0.08).toFixed(2);
+
+
+    var card = '';
+
+
+    if (hit.kind === 'phrase') {
+
+
+      card += '<div class="phrase-card fade-in" style="animation-delay:' + delay + 's">';
+
+
+      card += '<span class="phrase-badge">' + BI.badgeStructure + '</span>';
+
+
+      card += '<div class="phrase-header">';
+
+
+      card += '<span class="phrase-source">' + escapeHtml(hit.text) + '</span>';
+
+
+      card += '<span class="phrase-arrow">→</span>';
+
+
+      card += '<span class="phrase-target">' + escapeHtml(hit.info.target) + '</span>';
+
+
+      var apl = targetToEn && targetToEn[hit.info.target];
+
+
+      var den = hit.info.en;
+
+
+      if (den) {
+
+
+        card += '<span class="phrase-apl">' + escapeHtml(den) + '</span>';
+
+
+      } else if (apl) {
+
+
+        card += '<span class="phrase-apl">' + escapeHtml(apl) + '</span>';
+
+
+      }
+
+
+      card += '</div>';
+
+
+      card += '<div class="phrase-meta">';
+
+
+      card += '<span>' + escapeHtml(hit.info.type) + '</span>';
+
+
+      card += '<span>' + escapeHtml(hit.info.region) + '</span>';
+
+
+      card += '</div>';
+
+
+      card += '<div class="phrase-note">' + escapeHtml(hit.info.note) + '</div>';
+
+
+      card += '</div>';
+
+
+    } else if (hit.kind === 'drift') {
+
+
+      card += '<div class="drift-card fade-in" style="animation-delay:' + delay + 's">';
+
+
+      card += '<span class="drift-badge">' + BI.badgeDrift + '</span>';
+
+
+      card += '<div class="drift-header">';
+
+
+      card += '<span class="drift-source">' + escapeHtml(hit.text) + '</span>';
+
+
+      card += '<span class="drift-arrow">→</span>';
+
+
+      card += '<span class="drift-target">' + escapeHtml(hit.info.target) + '</span>';
+
+
+      card += '</div>';
+
+
+      card += '<div class="drift-meta">';
+
+
+      card += '<span>' + escapeHtml(hit.info.type) + '</span>';
+
+
+      card += '<span>' + escapeHtml(hit.info.region) + '</span>';
+
+
+      card += '</div>';
+
+
+      card += '<div class="drift-note">' + escapeHtml(hit.info.note) + '</div>';
+
+
+      card += '</div>';
+
+
+    } else {
+
+
+      card += '<div class="paradigm-card fade-in" style="animation-delay:' + delay + 's">';
+
+
+      card += '<span class="paradigm-badge">' + BI.badgeParadigm + '</span>';
+
+
+      card += '<div class="paradigm-header">';
+
+
+      card += '<span class="paradigm-source">' + escapeHtml(hit.text) + '</span>';
+
+
+      card += '<span class="paradigm-arrow">→</span>';
+
+
+      card += '<span class="paradigm-target">' + escapeHtml(hit.info.target) + '</span>';
+
+
+      card += '</div>';
+
+
+      card += '<div class="paradigm-meta">';
+
+
+      card += '<span>' + escapeHtml(hit.info.type) + '</span>';
+
+
+      card += '<span>' + escapeHtml(hit.info.region) + '</span>';
+
+
+      card += '</div>';
+
+
+      card += '<div class="paradigm-note">' + escapeHtml(hit.info.note) + '</div>';
+
+
+      card += '</div>';
+
+
+    }
+
+
+    return card;
+
+
+  }
+
+
+
+
+
+  // --- CICADA branch ---
+
+
+  if (annos.length > 0) {
+
+
+    var html = flowLineStr;
+
+
+    // Build sentence context with CICADA highlights + all detects
+
+
+    var cicadaHits = [];
+
+
+    for (var ai = 0; ai < annos.length; ai++) {
+
+
+      var aw = annos[ai].word;
+
+
+      var aidx = srcText.indexOf(aw);
+
+
+      if (aidx !== -1) {
+
+
+        cicadaHits.push({ text: aw, kind: 'cicada', info: { target: (annos[ai].candidate || {}).word || '?', type: annos[ai].convergence_type || '', region: annos[ai].strategy || '' }, start: aidx, end: aidx + aw.length });
+
+
+      }
+
+
+    }
+
+
+    var allHits = detectExpressions(srcText);
+
+
+    // merge CICADA hits (CICADA overrides)
+
+
+    var merged = [];
+
+
+    for (var mhi = 0; mhi < allHits.length; mhi++) {
+
+
+      var ah = allHits[mhi];
+
+
+      var overridden = false;
+
+
+      for (var mci = 0; mci < cicadaHits.length; mci++) {
+
+
+        var ch = cicadaHits[mci];
+
+
+        if (!(ah.end <= ch.start || ah.start >= ch.end)) { overridden = true; break; }
+
+
+      }
+
+
+      if (!overridden) merged.push(ah);
+
+
+    }
+
+
+    merged = merged.concat(cicadaHits);
+
+
+    merged.sort(function(a,b){ return a.start - b.start; });
+
+
+    html += buildSentenceContext(srcText, merged);
+
+
+
+
+
+    for (var ci = 0; ci < annos.length; ci++) {
+
+
+      var a = annos[ci];
+
+
+      var candidate = a.candidate || {};
+
+
+      var atoms = a.semantic_atoms || [];
+
+
+      var cDelay = (ci * 0.08).toFixed(2);
+
+
+      html += '<div class="word-card fade-in" style="animation-delay:' + cDelay + 's">';
+
+
+      html += '<div class="word-header">';
+
+
+      html += '<span class="word-source">' + escapeHtml(a.word) + '</span>';
+
+
+      html += '<span class="word-arrow">→</span>';
+
+
+      html += '<span class="word-target">' + escapeHtml(candidate.word || '?') + '</span>';
+
+
+      html += '</div>';
+
+
+      if (a.convergence_type && a.convergence_type !== 'none') {
+
+
+        html += '<div class="word-meta">';
+
+
+        html += '<span>' + escapeHtml(a.convergence_type) + '</span>';
+
+
+        if (a.strategy) html += '<span>' + escapeHtml(a.strategy) + '</span>';
+
+
+        html += '</div>';
+
+
+      }
+
+
+      if (a.route_reason) {
+
+
+        html += '<div class="route-note">' + escapeHtml(a.route_reason) + '</div>';
+
+
+      }
+
+
+      if (atoms.length > 0) {
+
+
+        html += '<div class="atoms-cloud">';
+
+
+        for (var ai2 = 0; ai2 < atoms.length; ai2++) {
+
+
+          html += '<span class="atom-tag">' + escapeHtml(atoms[ai2]) + '</span>';
+
+
+        }
+
+
+        html += '</div>';
+
+
+      }
+
+
+      if (a.classical_expression) {
+
+
+        html += '<div class="classical-block">' + escapeHtml(a.classical_expression) + '</div>';
+
+
+      }
+
+
+      html += '</div>';
+
+
+    }
+
+
+    // All dictionary expression cards (including overlaps)
+
+
+    var allDict = detectAllExpressions(data.text);
+
+
+    for (var adi = 0; adi < allDict.length; adi++) {
+
+
+      html += buildCard(allDict[adi], annos.length + adi);
+
+
+    }
+
+
+    panel.innerHTML = '<div class="cicada-unified">' + html + '</div>';
+
+
+    return;
+
+
+  }
+
+
+
+
+
+  // --- No CICADA: full fallback ---
+
+
+  setTimeout(function() {
+
+
+    var hits = detectExpressions(srcText);
+
+
+
+
+
+    // --- Back-translation drift detection ---
+
+
+    if (hits.length === 0 && backText && backText !== srcText) {
+
+
+      // Diff: find longest common subsequence by character
+
+
+      var srcArr = srcText.split('');
+
+
+      var backArr = backText.split('');
+
+
+      var diffRanges = [];
+
+
+      var si = 0, bi = 0;
+
+
+      while (si < srcArr.length && bi < backArr.length) {
+
+
+        if (srcArr[si] === backArr[bi]) { si++; bi++; continue; }
+
+
+        // Look ahead for re-sync point
+
+
+        var driftStart = si;
+
+
+        var found = false;
+
+
+        for (var look = 0; look < 6 && bi + look < backArr.length; look++) {
+
+
+          if (srcArr[si] === backArr[bi + look]) { bi += look; found = true; break; }
+
+
+        }
+
+
+        if (!found) { si++; bi++; continue; }
+
+
+        var driftEnd = si - 1;
+
+
+        if (driftEnd >= driftStart && (driftEnd - driftStart + 1) >= 2) {
+
+
+          var seg = srcArr.slice(driftStart, driftEnd + 1).join('');
+
+
+          // avoid adding the same segment twice
+
+
+          var dup = false;
+
+
+          for (var dr = 0; dr < diffRanges.length; dr++) {
+
+
+            if (diffRanges[dr].start === driftStart) { dup = true; break; }
+
+
+          }
+
+
+          if (!dup) diffRanges.push({ text: seg, start: driftStart, end: driftEnd + 1 });
+
+
+        }
+
+
+      }
+
+
+      // Catch trailing drift
+
+
+      if (si < srcArr.length && si - bi > 0) {
+
+
+        var trail = srcArr.slice(si).join('');
+
+
+        if (trail.length >= 2) diffRanges.push({ text: trail, start: si, end: srcArr.length });
+
+
+      }
+
+
+
+
+
+      if (diffRanges.length > 0) {
+
+
+        // Build drift expression hits
+
+
+        var driftHits = [];
+
+
+        for (var di = 0; di < diffRanges.length; di++) {
+
+
+          var dr = diffRanges[di];
+
+
+          driftHits.push({
+
+
+            text: dr.text, kind: 'drift',
+
+
+            info: { target: BI.driftLabel, type: BI.dynamicDiscover, region: BI.autoDetect, note: '原文"' + dr.text + '" — ' + BI.driftNote },
+
+
+            start: dr.start, end: dr.end
+
+
+          });
+
+
+        }
+
+
+        // Merge with phrase/paradigm hits
+
+
+        var allHits = hits.concat(driftHits);
+
+
+        allHits.sort(function(a,b){ return a.start - b.start; });
+
+
+        var finalHtml = flowLineStr;
+
+
+        finalHtml += '<div class="drift-notice fade-in">' + BI.backTranslate + ': <span class="drift-orig">' + escapeHtml(srcText) + '</span> → <span class="drift-back">' + escapeHtml(backText) + '</span></div>';
+
+
+        finalHtml += buildSentenceContext(srcText, allHits);
+
+
+        for (var dhi = 0; dhi < allHits.length; dhi++) {
+
+
+          finalHtml += buildCard(allHits[dhi], dhi);
+
+
+        }
+
+
+        panel.innerHTML = '<div class="cicada-unified">' + finalHtml + '</div>';
+
+
+        return;
+
+
+      }
+
+
+    }
+
+
+
+
+
+    if (hits.length === 0) {
+
+
+      var finalHtml = flowLineStr;
+
+
+      finalHtml += '<div class="empty-cicada" style="margin-top:0.5rem">' + BI.cicadaMissed + '<br><span style="font-size:0.62rem">' + BI.paradigmMiss + '</span></div>';
+
+
+      if (backText) {
+
+
+        finalHtml += '<div class="empty-cicada" style="margin-top:0.3rem">' + BI.backTranslate + ': ' + escapeHtml(backText) + '<br><span style="font-size:0.55rem">' + BI.noExprBt + '</span></div>';
+
+
+      } else {
+
+
+        finalHtml += '<div class="empty-cicada" style="margin-top:0.3rem">' + BI.noExpr + '</div>';
+
+
+      }
+
+
+      panel.innerHTML = '<div class="cicada-unified">' + finalHtml + '</div>';
+
+
+      return;
+
+
+    }
+
+
+    var finalHtml = flowLineStr;
+
+
+    finalHtml += buildSentenceContext(srcText, hits);
+
+
+    var allCards = detectAllExpressions(srcText);
+
+
+    for (var ci = 0; ci < allCards.length; ci++) {
+
+
+      finalHtml += buildCard(allCards[ci], ci);
+
+
+    }
+
+
+    panel.innerHTML = '<div class="cicada-unified">' + finalHtml + '</div>';
+
+
+  }, 600);
+
+
+}
+
+
+
+
+
+function escapeHtml(s) {
+
+
+  if (!s) return '';
+
+
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+
+}
+
+
+
+
+
+function clearAll() {
+
+
+  document.getElementById('inputText').value = '';
+
+
+  document.getElementById('leftPanel').innerHTML = '<div class="empty-state">输入文本后点击翻译，结果将在此展示</div>';
+
+
+  document.getElementById('rightPanel').innerHTML = '<div class="section-title"><span class="dot"></span> CICADA 动态模型 · Dynamic Model</div><div class="flow-line"><span class="flow-step flow-cicada">词源 / Etymon</span><span class="flow-arrow">→</span><span class="flow-step flow-paradigm">文化差异 / Cultural</span><span class="flow-arrow">→</span><span class="flow-step flow-phrase">范式差异 / Paradigm</span></div><div class="empty-cicada">输入文本后点击翻译<br>文化词通过 CICADA 词源图解析<br>未能识别时自动进入范式差异与文化差异识别<br><span style="font-size:0.62rem">Type text, translate · CICADA etymon graph parses cultural words<br>Auto-fallback: paradigm & cultural recognition</span></div>';
+
+
+  document.getElementById('latency').textContent = '';
+
+
+}
+
+
+
+
+
+document.getElementById('inputText').addEventListener('keydown', e => {
+
+
+  if (e.key === 'Enter' && e.ctrlKey) translateText();
+
+
+});
+
+
+</script>
+
+
+
+<div id="api-settings-panel">
+<div class="api-settings-dialog">
+<h3>&#9881; 翻译 API 设置</h3>
+<label class="api-mode-option" id="mode-free">
+  <input type="radio" name="api-mode" value="free" checked onchange="switchAPIMode('free')">
+  免费 Google 翻译
+  <span class="desc">无需配置，基本翻译可用（不含词源分析）</span>
+</label>
+<label class="api-mode-option" id="mode-custom">
+  <input type="radio" name="api-mode" value="custom" onchange="switchAPIMode('custom')">
+  自定义 /dual-translate 后端
+  <span class="desc">填入自建 CICADA 后端地址，恢复完整词源分析</span>
+</label>
+<label class="api-mode-option" id="mode-key">
+  <input type="radio" name="api-mode" value="key" onchange="switchAPIMode('key')">
+  Google Translate API Key
+  <span class="desc">使用自己的 Google Cloud Translation API 密钥</span>
+</label>
+<div class="api-input-row" id="row-custom">
+  <label>后端地址（例: https://your-server.com/dual-translate）</label>
+  <input type="text" id="api-custom-url" placeholder="https://your-server.com/dual-translate">
+</div>
+<div class="api-input-row" id="row-key">
+  <label>Google API Key</label>
+  <input type="text" id="api-google-key" placeholder="输入你的 API Key">
+</div>
+<div class="api-settings-actions">
+  <button class="api-btn-reset" onclick="resetAPISettings()">恢复默认</button>
+  <button class="api-btn-cancel" onclick="toggleAPISettings()">取消</button>
+  <button class="api-btn-save" onclick="saveAPISettings()">保存 <span class="api-status" id="api-save-status"></span></button>
+</div>
+</div>
+</div>
+
+
+<script>
+
+// ========== API Configuration ==========
+var API_CONFIG = {
+  mode: 'free',        // 'free' | 'custom' | 'key' | 'deepseek' | 'minimax' | 'mimo'
+  customUrl: '',       // custom /dual-translate endpoint
+  googleKey: '',       // Google API key
+  deepseekKey: '',     // DeepSeek API key
+  minimaxKey: '',      // MiniMax API key
+  mimoKey: '',         // Xiaomi MiMo API key
+  polishProvider: '',  // 'deepseek' | 'mimo' | 'minimax' | ''
+  polishKey: ''        // LLM polisher API key
+};
+
+function loadAPIConfig() {
+  try {
+    var saved = localStorage.getItem('cicada_api_config');
+    if (saved) API_CONFIG = JSON.parse(saved);
+  } catch(e) {}
+  applyAPIConfig();
+}
+
+function saveAPIConfigToStorage() {
+  localStorage.setItem('cicada_api_config', JSON.stringify(API_CONFIG));
+}
+
+function applyAPIConfig() {
+  var gear = document.getElementById('api-gear-btn');
+  if (gear) {
+    gear.className = (API_CONFIG.mode !== 'free') ? 'configured' : '';
+  }
+}
+
+function toggleAPISettings() {
+  var panel = document.getElementById('api-settings-panel');
+  if (!panel) return;
+  var isOpen = panel.classList.contains('active');
+  if (isOpen) {
+    panel.classList.remove('active');
+  } else {
+    // Populate current settings
+    document.querySelector('input[name="api-mode"][value="' + API_CONFIG.mode + '"]').checked = true;
+    document.getElementById('api-custom-url').value = API_CONFIG.customUrl;
+    document.getElementById('api-google-key').value = API_CONFIG.googleKey;
+    document.getElementById('api-deepseek-key').value = API_CONFIG.deepseekKey;
+    document.getElementById('api-minimax-key').value = API_CONFIG.minimaxKey;
+    document.getElementById('api-mimo-key').value = API_CONFIG.mimoKey;
+    document.getElementById('api-polish-provider').value = API_CONFIG.polishProvider;
+    document.getElementById('api-polish-key').value = API_CONFIG.polishKey;
+    togglePolishKey();
+    switchAPIMode(API_CONFIG.mode);
+    document.getElementById('api-save-status').textContent = '';
+    document.getElementById('api-save-status').className = 'api-status';
+    panel.classList.add('active');
+  }
+}
+
+function switchAPIMode(mode) {
+  document.querySelectorAll('.api-mode-option').forEach(function(el) { el.classList.remove('selected'); });
+  document.getElementById('mode-' + mode).classList.add('selected');
+  document.querySelectorAll('.api-input-row').forEach(function(el) { el.classList.remove('active'); });
+  var row = document.getElementById('row-' + mode);
+  if (row) row.classList.add('active');
+}
+
+function saveAPISettings() {
+  var mode = document.querySelector('input[name="api-mode"]:checked').value;
+  API_CONFIG.mode = mode;
+  API_CONFIG.customUrl = document.getElementById('api-custom-url').value.trim();
+  API_CONFIG.googleKey = document.getElementById('api-google-key').value.trim();
+  API_CONFIG.deepseekKey = document.getElementById('api-deepseek-key').value.trim();
+  API_CONFIG.minimaxKey = document.getElementById('api-minimax-key').value.trim();
+  API_CONFIG.mimoKey = document.getElementById('api-mimo-key').value.trim();
+  API_CONFIG.polishProvider = document.getElementById('api-polish-provider').value;
+  API_CONFIG.polishKey = document.getElementById('api-polish-key').value.trim();
+  saveAPIConfigToStorage();
+  applyAPIConfig();
+  
+  var status = document.getElementById('api-save-status');
+  status.textContent = '已保存';
+  status.className = 'api-status ok';
+  setTimeout(function() { status.textContent = ''; status.className = 'api-status'; }, 2000);
+  
+  // Test connection
+  if (mode === 'custom' && API_CONFIG.customUrl) {
+    testCustomEndpoint(API_CONFIG.customUrl);
+  } else if (mode === 'deepseek' && API_CONFIG.deepseekKey) {
+    testDeepSeekKey(API_CONFIG.deepseekKey);
+  } else if (mode === 'mimo' && API_CONFIG.mimoKey) {
+    testMiMoKey(API_CONFIG.mimoKey);
+  } else if (mode === 'minimax' && API_CONFIG.minimaxKey) {
+    testMinimaxKey(API_CONFIG.minimaxKey);
+  }
+}
+
+function resetAPISettings() {
+  API_CONFIG = { mode: 'free', customUrl: '', googleKey: '', deepseekKey: '', minimaxKey: '', mimoKey: '', polishProvider: '', polishKey: '' };
+  saveAPIConfigToStorage();
+  applyAPIConfig();
+  document.querySelector('input[name="api-mode"][value="free"]').checked = true;
+  document.getElementById('api-custom-url').value = '';
+  document.getElementById('api-google-key').value = '';
+  document.getElementById('api-deepseek-key').value = '';
+  document.getElementById('api-minimax-key').value = '';
+  document.getElementById('api-mimo-key').value = '';
+  document.getElementById('api-polish-provider').value = '';
+  document.getElementById('api-polish-key').value = '';
+  document.getElementById('api-polish-key').style.display = 'none';
+  switchAPIMode('free');
+  var status = document.getElementById('api-save-status');
+  status.textContent = '已重置';
+  status.className = 'api-status ok';
+  setTimeout(function() { status.textContent = ''; status.className = 'api-status'; }, 2000);
+}
+
+async function testCustomEndpoint(url) {
+  var status = document.getElementById('api-save-status');
+  try {
+    var resp = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: 'test', src: 'zh', tgt: 'en' })
+    });
+    if (resp.ok) {
+      status.textContent = '连接成功';
+      status.className = 'api-status ok';
+    } else {
+      status.textContent = 'HTTP ' + resp.status;
+      status.className = 'api-status err';
+    }
+  } catch(e) {
+    status.textContent = '连接失败';
+    status.className = 'api-status err';
+  }
+}
+
+async function testDeepSeekKey(key) {
+  var status = document.getElementById('api-save-status');
+  try {
+    var resp = await fetch('https://api.deepseek.com/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+      body: JSON.stringify({ model: 'deepseek-chat', messages: [{ role: 'user', content: 'hi' }], max_tokens: 5 })
+    });
+    if (resp.ok) { status.textContent = 'DeepSeek 连接成功'; status.className = 'api-status ok'; }
+    else { status.textContent = 'DeepSeek HTTP ' + resp.status; status.className = 'api-status err'; }
+  } catch(e) { status.textContent = 'DeepSeek 连接失败'; status.className = 'api-status err'; }
+}
+
+async function testMiMoKey(key) {
+  var status = document.getElementById('api-save-status');
+  try {
+    var resp = await fetch('https://api.xiaomimimo.com/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'api-key': key },
+      body: JSON.stringify({ model: 'mimo-v2-flash', messages: [{ role: 'user', content: 'hi' }], max_completion_tokens: 5 })
+    });
+    if (resp.ok) { status.textContent = 'MiMo 连接成功'; status.className = 'api-status ok'; }
+    else { status.textContent = 'MiMo HTTP ' + resp.status; status.className = 'api-status err'; }
+  } catch(e) { status.textContent = 'MiMo 连接失败'; status.className = 'api-status err'; }
+}
+
+async function testMinimaxKey(key) {
+  var status = document.getElementById('api-save-status');
+  try {
+    var resp = await fetch('https://api.minimaxi.com/v1/text/chatcompletion_v2', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
+      body: JSON.stringify({ model: 'MiniMax-Text-01', messages: [{ role: 'user', content: 'hi' }], max_tokens: 5 })
+    });
+    if (resp.ok) { status.textContent = 'MiniMax 连接成功'; status.className = 'api-status ok'; }
+    else { status.textContent = 'MiniMax HTTP ' + resp.status; status.className = 'api-status err'; }
+  } catch(e) { status.textContent = 'MiniMax 连接失败'; status.className = 'api-status err'; }
+}
+
+// Override cicadaTranslate to use API_CONFIG
+function togglePolishKey() {
+  var sel = document.getElementById('api-polish-provider');
+  var inp = document.getElementById('api-polish-key');
+  inp.style.display = sel.value ? 'inline-block' : 'none';
+  if (sel.value) inp.placeholder = '输入 ' + sel.options[sel.selectedIndex].text + ' API Key';
+}
+
+async function polishWithLLM(translatedText, src, tgt) {
+  var LANG_NAMES = {'zh':'Chinese','en':'English','ja':'Japanese','fr':'French','de':'German','ko':'Korean','es':'Spanish','ru':'Russian','ar':'Arabic','pt':'Portuguese','it':'Italian','nl':'Dutch','pl':'Polish'};
+  var sName = LANG_NAMES[src] || src;
+  var tName = LANG_NAMES[tgt] || tgt;
+  var prompt = 'You are a bilingual editor. Review this translation from ' + sName + ' to ' + tName + '. Fix any errors, improve naturalness and cultural accuracy. Output ONLY the polished translation, no explanations.\n\nOriginal: ' + text + '\nTranslation: ' + translatedText;
+
+  var endpoint, headers, body;
+  var provider = API_CONFIG.polishProvider;
+  var key = API_CONFIG.polishKey;
+
+  if (provider === 'deepseek') {
+    endpoint = 'https://api.deepseek.com/v1/chat/completions';
+    headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key };
+    body = JSON.stringify({ model: 'deepseek-chat', messages: [{ role: 'user', content: prompt }], temperature: 0.2, max_tokens: 2000 });
+  } else if (provider === 'mimo') {
+    endpoint = 'https://api.xiaomimimo.com/v1/chat/completions';
+    headers = { 'Content-Type': 'application/json', 'api-key': key };
+    body = JSON.stringify({ model: 'mimo-v2-flash', messages: [{ role: 'user', content: prompt }], temperature: 0.2, max_completion_tokens: 2000 });
+  } else if (provider === 'minimax') {
+    endpoint = 'https://api.minimaxi.com/v1/text/chatcompletion_v2';
+    headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key };
+    body = JSON.stringify({ model: 'MiniMax-Text-01', messages: [{ role: 'user', content: prompt }], temperature: 0.2, max_tokens: 2000 });
+  } else {
+    return translatedText;
+  }
+
+  try {
+    var resp = await fetch(endpoint, { method: 'POST', headers: headers, body: body });
+    var data = await resp.json();
+    if (data.choices && data.choices[0]) {
+      var polished = data.choices[0].message.content.trim();
+      // Clean up common artifacts
+      polished = polished.replace(/^(Polished|Corrected|Revised)\s*(translation|version)?[:\s-]*/i, '').trim();
+      return polished || translatedText;
+    }
+  } catch(e) {}
+  return translatedText;
+}
+
+async function cicadaTranslate(text, src, tgt) {
+  if (API_CONFIG.mode === 'custom' && API_CONFIG.customUrl) {
+    // Use custom /dual-translate endpoint
+    var resp = await fetch(API_CONFIG.customUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: text, src: src, tgt: tgt })
+    });
+    var result = await resp.json();
+    if (API_CONFIG.polishProvider && API_CONFIG.polishKey) {
+      try { result.general_translation = await polishWithLLM(result.general_translation, src, tgt); result._polished = true; } catch(e) {}
+    }
+    return result;
+  }
+  
+  if (API_CONFIG.mode === 'key' && API_CONFIG.googleKey) {
+    var url = 'https://translation.googleapis.com/language/translate/v2?key=' + API_CONFIG.googleKey;
+    var gResp = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ q: text, source: src, target: tgt, format: 'text' })
+    });
+    var gData = await gResp.json();
+    var result = {
+      text: text,
+      general_translation: gData.data.translations[0].translatedText,
+      cicada_annotations: []
+    };
+    if (API_CONFIG.polishProvider && API_CONFIG.polishKey) {
+      try { result.general_translation = await polishWithLLM(result.general_translation, src, tgt); result._polished = true; } catch(e) {}
+    }
+    return result;
+  }
+
+  if (API_CONFIG.mode === 'deepseek' && API_CONFIG.deepseekKey) {
+    var LANG_NAMES = {'zh':'Chinese','en':'English','ja':'Japanese','fr':'French','de':'German','ko':'Korean','es':'Spanish','ru':'Russian','ar':'Arabic','pt':'Portuguese','it':'Italian','nl':'Dutch','pl':'Polish'};
+    var sName = LANG_NAMES[src] || src;
+    var tName = LANG_NAMES[tgt] || tgt;
+    var dsResp = await fetch('https://api.deepseek.com/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + API_CONFIG.deepseekKey },
+      body: JSON.stringify({
+        model: 'deepseek-chat',
+        messages: [
+          { role: 'system', content: 'You are a translator. Translate the user input from ' + sName + ' to ' + tName + '. Output ONLY the translation, no explanations.' },
+          { role: 'user', content: text }
+        ],
+        temperature: 0.1, max_tokens: 2000
+      })
+    });
+    var dsData = await dsResp.json();
+    return {
+      text: text,
+      general_translation: (dsData.choices && dsData.choices[0]) ? dsData.choices[0].message.content.trim() : '',
+      cicada_annotations: []
+    };
+  }
+
+  if (API_CONFIG.mode === 'mimo' && API_CONFIG.mimoKey) {
+    var LANG_NAMES3 = {'zh':'Chinese','en':'English','ja':'Japanese','fr':'French','de':'German','ko':'Korean','es':'Spanish','ru':'Russian','ar':'Arabic','pt':'Portuguese','it':'Italian','nl':'Dutch','pl':'Polish'};
+    var sName3 = LANG_NAMES3[src] || src;
+    var tName3 = LANG_NAMES3[tgt] || tgt;
+    var mimoResp = await fetch('https://api.xiaomimimo.com/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'api-key': API_CONFIG.mimoKey },
+      body: JSON.stringify({
+        model: 'mimo-v2-flash',
+        messages: [
+          { role: 'system', content: 'You are a translator. Translate from ' + sName3 + ' to ' + tName3 + '. Output ONLY the translation, no extra text.' },
+          { role: 'user', content: text }
+        ],
+        temperature: 0.1, max_completion_tokens: 2000
+      })
+    });
+    var mimoData = await mimoResp.json();
+    return {
+      text: text,
+      general_translation: (mimoData.choices && mimoData.choices[0]) ? mimoData.choices[0].message.content.trim() : '',
+      cicada_annotations: []
+    };
+  }
+
+  if (API_CONFIG.mode === 'minimax' && API_CONFIG.minimaxKey) {
+    var LANG_NAMES2 = {'zh':'Chinese','en':'English','ja':'Japanese','fr':'French','de':'German','ko':'Korean','es':'Spanish','ru':'Russian','ar':'Arabic','pt':'Portuguese','it':'Italian','nl':'Dutch','pl':'Polish'};
+    var sName2 = LANG_NAMES2[src] || src;
+    var tName2 = LANG_NAMES2[tgt] || tgt;
+    var mmResp = await fetch('https://api.minimaxi.com/v1/text/chatcompletion_v2', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + API_CONFIG.minimaxKey },
+      body: JSON.stringify({
+        model: 'MiniMax-Text-01',
+        messages: [
+          { role: 'system', content: 'You are a translator. Translate the user input from ' + sName2 + ' to ' + tName2 + '. Output ONLY the translation.' },
+          { role: 'user', content: text }
+        ],
+        temperature: 0.1, max_tokens: 2000
+      })
+    });
+    var mmData = await mmResp.json();
+    return {
+      text: text,
+      general_translation: (mmData.choices && mmData.choices[0]) ? mmData.choices[0].message.content.trim() : '',
+      cicada_annotations: []
+    };
+  
+  // Free Google Translate fallback
+  var LANG_MAP = {'zh':'zh-CN','en':'en','ja':'ja','fr':'fr','de':'de','ko':'ko','es':'es','ru':'ru','ar':'ar','pt':'pt','it':'it','nl':'nl','pl':'pl'};
+  var gSrc = LANG_MAP[src] || src;
+  var gTgt = LANG_MAP[tgt] || tgt;
+  var freeUrl = 'https://translate.googleapis.com/translate_a/single?client=gtx&dt=t&sl=' + encodeURIComponent(gSrc) + '&tl=' + encodeURIComponent(gTgt) + '&q=' + encodeURIComponent(text);
+  var freeResp = await fetch(freeUrl);
+  var arr = await freeResp.json();
+  var translated = '';
+  if (arr && arr[0]) {
+    for (var i = 0; i < arr[0].length; i++) {
+      if (arr[0][i] && arr[0][i][0]) translated += arr[0][i][0];
+    }
+  }
+  var result = { text: text, general_translation: translated.trim(), cicada_annotations: [] };
+  
+  // LLM Polish
+  var isLLMMode2 = (API_CONFIG.mode === 'deepseek' || API_CONFIG.mode === 'mimo' || API_CONFIG.mode === 'minimax');
+  if (!isLLMMode2 && API_CONFIG.polishProvider && API_CONFIG.polishKey) {
+    try {
+      result.general_translation = await polishWithLLM(result.general_translation, src, tgt);
+      result._polished = true;
+    } catch(e) {}
+  }
+  return result;
+  }
+}
+
+
+// Remove the old cicadaTranslate (now defined above with API_CONFIG support)
+// And remove the old GOOGLE_TRANSLATE_URL / LANG_MAP constants since they're inlined
+
+
+// ============================================================
+// CICADA MEMORY SYSTEM - persistent translation memory
+// ============================================================
+
+var CICADA_MEMORY = (function() {
+  var STORAGE_KEY = 'cicada_memory_v2';
+  var data = { translations: [], corrections: [], etymology: {} };
+  
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) data = JSON.parse(raw);
+    } catch(e) { data = { translations: [], corrections: [], etymology: {} }; }
+    return data;
+  }
+  
+  function save() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch(e) {}
+  }
+  
+  function recordTranslation(source, target, srcLang, tgtLang, method) {
+    var entry = {
+      source: source, target: target, srcLang: srcLang, tgtLang: tgtLang,
+      method: method, timestamp: Date.now()
+    };
+    data.translations.push(entry);
+    // Keep last 1000 entries
+    if (data.translations.length > 1000) data.translations = data.translations.slice(-1000);
+    save();
+  }
+  
+  function recordCorrection(original, corrected, word) {
+    data.corrections.push({ original: original, corrected: corrected, word: word, timestamp: Date.now() });
+    if (data.corrections.length > 500) data.corrections = data.corrections.slice(-500);
+    save();
+  }
+  
+  function storeEtymology(word, sourceLang, etymologyData) {
+    if (!data.etymology[sourceLang]) data.etymology[sourceLang] = {};
+    data.etymology[sourceLang][word] = { data: etymologyData, timestamp: Date.now() };
+    save();
+  }
+  
+  function getEtymology(word, sourceLang) {
+    if (data.etymology[sourceLang] && data.etymology[sourceLang][word]) {
+      return data.etymology[sourceLang][word].data;
+    }
+    return null;
+  }
+  
+  function getStats() {
+    var langs = {};
+    var words = new Set();
+    data.translations.forEach(function(t) {
+      langs[t.srcLang] = (langs[t.srcLang] || 0) + 1;
+      words.add(t.source.toLowerCase());
+    });
+    return {
+      total: data.translations.length,
+      corrections: data.corrections.length,
+      uniqueWords: words.size,
+      languages: Object.keys(langs).length,
+      etymologyCount: Object.values(data.etymology).reduce(function(s, l) { return s + Object.keys(l).length; }, 0)
+    };
+  }
+  
+  function searchWords(query) {
+    var q = query.toLowerCase();
+    var results = [];
+    var seen = new Set();
+    var freq = {};
+    
+    // Count word frequency
+    data.translations.forEach(function(t) {
+      var w = t.source.toLowerCase();
+      freq[w] = (freq[w] || 0) + 1;
+    });
+    
+    // Match by prefix or contains
+    Object.keys(freq).forEach(function(w) {
+      if (w.startsWith(q) || w.indexOf(q) !== -1) {
+        if (!seen.has(w)) {
+          seen.add(w);
+          // Find a sample translation for lang info
+          var sample = data.translations.find(function(t) { return t.source.toLowerCase() === w; });
+          results.push({ word: w, freq: freq[w], srcLang: sample ? sample.srcLang : '', tgtLang: sample ? sample.tgtLang : '' });
+        }
+      }
+    });
+    
+    // Also search in etymology
+    Object.keys(data.etymology).forEach(function(lang) {
+      Object.keys(data.etymology[lang]).forEach(function(w) {
+        if ((w.toLowerCase().startsWith(q) || w.toLowerCase().indexOf(q) !== -1) && !seen.has(w)) {
+          seen.add(w);
+          results.push({ word: w, freq: freq[w] || 0, srcLang: lang, tgtLang: '', fromEtymology: true });
+        }
+      });
+    });
+    
+    results.sort(function(a, b) { return b.freq - a.freq; });
+    return results.slice(0, 15);
+  }
+  
+  load();
+  return {
+    recordTranslation: recordTranslation,
+    recordCorrection: recordCorrection,
+    storeEtymology: storeEtymology,
+    getEtymology: getEtymology,
+    getStats: getStats,
+    searchWords: searchWords,
+    load: load,
+    save: save
+  };
+})();
+
+// ============================================================
+// ETYMOLOGY GRAPH ENGINE - SVG visualization
+// ============================================================
+
+var EtymologyGraph = {
+  nodes: [],
+  edges: [],
+  focusWord: null,
+  
+  clear: function() {
+    this.nodes = [];
+    this.edges = [];
+    this.focusWord = null;
+  },
+  
+  buildFromData: function(etymData, focusWord) {
+    this.clear();
+    this.focusWord = focusWord;
+    
+    // Root node
+    this.nodes.push({
+      id: 'focus',
+      label: (etymData.root_word || focusWord),
+      x: 0, y: 0, level: 0, type: 'focus',
+      detail: etymData.root_meaning || '',
+      language: etymData.root_language || ''
+    });
+    
+    // Direct ancestors
+    if (etymData.ancestors && Array.isArray(etymData.ancestors)) {
+      var self = this;
+      etymData.ancestors.forEach(function(a, i) {
+        var id = 'anc_' + i;
+        self.nodes.push({
+          id: id, label: a.word || a, x: 0, y: 0, level: -1 - i, type: 'ancestor',
+          detail: a.meaning || '', language: a.language || '', year: a.year || ''
+        });
+        var parentId = i === 0 ? 'focus' : ('anc_' + (i-1));
+        self.edges.push({ from: id, to: parentId, label: a.relationship || 'derived from' });
+      });
+    }
+    
+    // Cognates
+    if (etymData.cognates && Array.isArray(etymData.cognates)) {
+      var self = this;
+      etymData.cognates.forEach(function(c, i) {
+        var id = 'cog_' + i;
+        self.nodes.push({
+          id: id, label: c.word || c, x: 0, y: 0, level: 0, type: 'cognate',
+          detail: c.language || '', language: c.meaning || ''
+        });
+        self.edges.push({ from: 'focus', to: id, label: 'cognate' });
+      });
+    }
+    
+    // Derivatives / descendants
+    if (etymData.derivatives && Array.isArray(etymData.derivatives)) {
+      var self = this;
+      etymData.derivatives.forEach(function(d, i) {
+        var id = 'der_' + i;
+        self.nodes.push({
+          id: id, label: d.word || d, x: 0, y: 0, level: 1 + i, type: 'derivative',
+          detail: d.meaning || '', language: d.language || ''
+        });
+        self.edges.push({ from: 'focus', to: id, label: d.relationship || 'derived' });
+      });
+    }
+    
+    this.layout();
+  },
+  
+  layout: function() {
+    // Tree layout: ancestors top, focus center, derivatives bottom, cognates right
+    var levelNodes = {};
+    var self = this;
+    this.nodes.forEach(function(n) {
+      if (!levelNodes[n.level]) levelNodes[n.level] = [];
+      levelNodes[n.level].push(n);
+    });
+    
+    var VERT_SPACING = 70;
+    var HORIZ_SPACING = 130;
+    var CENTER_Y = 160;
+    
+    // Sort levels
+    var levels = Object.keys(levelNodes).map(Number).sort(function(a,b) { return a-b; });
+    var maxWidth = 0;
+    
+    levels.forEach(function(level) {
+      var nodes = levelNodes[level];
+      var totalWidth = (nodes.length - 1) * HORIZ_SPACING;
+      var startX = -totalWidth / 2;
+      
+      nodes.forEach(function(n, i) {
+        n.x = startX + i * HORIZ_SPACING;
+        n.y = CENTER_Y + level * VERT_SPACING;
+      });
+      
+      maxWidth = Math.max(maxWidth, Math.abs(totalWidth) + 200);
+    });
+    
+    // Position cognates to the right
+    var cognates = this.nodes.filter(function(n) { return n.type === 'cognate'; });
+    if (cognates.length > 0) {
+      var rightX = maxWidth / 2 + 80;
+      cognates.forEach(function(c, i) {
+        c.x = rightX;
+        c.y = CENTER_Y - ((cognates.length - 1) / 2 - i) * 50;
+      });
+    }
+    
+    this._viewWidth = Math.max(maxWidth + 300, 460);
+    this._viewHeight = 320;
+  },
+  
+  render: function(containerId) {
+    var container = document.getElementById(containerId);
+    if (!container) return;
+    
+    var W = this._viewWidth || 460;
+    var H = this._viewHeight || 320;
+    var CX = W / 2;
+    var CY = H / 2;
+    
+    var nodeColors = {
+      focus: { fill: '#7c8aff', stroke: '#5a6ae0', text: '#fff' },
+      ancestor: { fill: '#1a1a2e', stroke: '#ffaa44', text: '#ffaa44' },
+      cognate: { fill: '#1a1a2e', stroke: '#44ccaa', text: '#44ccaa' },
+      derivative: { fill: '#1a1a2e', stroke: '#9966ff', text: '#9966ff' }
+    };
+    
+    var svg = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '" style="font-family: monospace;">';
+    
+    // Grid
+    svg += '<defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M 30 0 L 0 0 0 30" fill="none" stroke="#111122" stroke-width="0.5"/></pattern></defs>';
+    svg += '<rect width="' + W + '" height="' + H + '" fill="url(#grid)"/>';
+    
+    // Edges
+    var self = this;
+    this.edges.forEach(function(e) {
+      var from = self.nodes.find(function(n) { return n.id === e.from; });
+      var to = self.nodes.find(function(n) { return n.id === e.to; });
+      if (!from || !to) return;
+      
+      var x1 = CX + from.x, y1 = CY + from.y;
+      var x2 = CX + to.x, y2 = CY + to.y;
+      var mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      
+      svg += '<path d="M' + x1 + ',' + y1 + ' C' + mx + ',' + y1 + ' ' + mx + ',' + y2 + ' ' + x2 + ',' + y2 + '" fill="none" stroke="#333" stroke-width="1.5"/>';
+      
+      // Edge label
+      if (e.label) {
+        svg += '<text x="' + mx + '" y="' + (my - 6) + '" text-anchor="middle" fill="#555" font-size="9">' + e.label + '</text>';
+      }
+    });
+    
+    // Nodes
+    this.nodes.forEach(function(n) {
+      var x = CX + n.x, y = CY + n.y;
+      var c = nodeColors[n.type] || nodeColors.focus;
+      var r = n.type === 'focus' ? 22 : 16;
+      var textOffset = r + 14;
+      
+      // Glow for focus
+      if (n.type === 'focus') {
+        svg += '<circle cx="' + x + '" cy="' + y + '" r="' + (r+8) + '" fill="none" stroke="#7c8aff" stroke-width="1" opacity="0.2"/>';
+      }
+      
+      // Node circle
+      svg += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c.fill + '" stroke="' + c.stroke + '" stroke-width="2"/>';
+      
+      // Label
+      var label = n.label;
+      if (label.length > 12) label = label.substring(0, 11) + '…';
+      svg += '<text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle" fill="' + c.text + '" font-size="' + (n.type === 'focus' ? '11' : '9') + '" font-weight="' + (n.type === 'focus' ? 'bold' : 'normal') + '">' + label + '</text>';
+      
+      // Detail below
+      if (n.detail) {
+        var detailText = n.detail;
+        if (detailText.length > 18) detailText = detailText.substring(0, 17) + '…';
+        svg += '<text x="' + x + '" y="' + (y + textOffset) + '" text-anchor="middle" fill="#555" font-size="8">' + detailText + '</text>';
+      }
+      
+      // Language tag
+      if (n.language && n.type !== 'focus') {
+        svg += '<text x="' + x + '" y="' + (y + textOffset + 12) + '" text-anchor="middle" fill="#444" font-size="7">' + n.language + '</text>';
+      }
+      
+      // Year for ancestors
+      if (n.year) {
+        svg += '<text x="' + x + '" y="' + (y + textOffset + 24) + '" text-anchor="middle" fill="#444" font-size="7">' + n.year + '</text>';
+      }
+    });
+    
+    svg += '</svg>';
+    container.innerHTML = svg;
+  }
+};
+
+// ============================================================
+// ETYMOLOGY PANEL LOGIC
+// ============================================================
+
+function initEtymologyPanel() {
+  var panel = document.getElementById('etymology-panel');
+  var trigger = document.getElementById('etymology-trigger');
+  var closeBtn = document.getElementById('etymology-close');
+  var searchInput = document.getElementById('etymology-search');
+  var suggestionsDiv = document.getElementById('etymology-suggestions');
+  var analyzeBtn = document.getElementById('etymology-analyze-btn');
+  var graphDiv = document.getElementById('etymology-graph');
+  var infoDiv = document.getElementById('etymology-info');
+  var statsDiv = document.getElementById('etymology-memory-stats');
+  if (!panel || !trigger) return;
+  var currentWord = '';
+  var currentSrcLang = '';
+  
+  function updateStats() {
+    var stats = CICADA_MEMORY.getStats();
+    statsDiv.innerHTML = 
+      '<div class="memory-stat"><div class="num">' + stats.total + '</div><div class="label">翻译记录</div></div>' +
+      '<div class="memory-stat"><div class="num">' + stats.uniqueWords + '</div><div class="label">独特词汇</div></div>' +
+      '<div class="memory-stat"><div class="num">' + stats.etymologyCount + '</div><div class="label">已解析词源</div></div>' +
+      '<div class="memory-stat"><div class="num">' + stats.languages + '</div><div class="label">涉及语言</div></div>';
+    
+    if (stats.total > 0) {
+      trigger.classList.add('has-data');
+    }
+  }
+  
+  function openPanel(word, srcLang) {
+    panel.classList.add('open');
+    if (word) {
+      searchInput.value = word;
+      currentWord = word;
+      currentSrcLang = srcLang || '';
+      loadEtymology(word, srcLang || '');
+    }
+    updateStats();
+    searchInput.focus();
+  }
+  
+  function closePanel() {
+    panel.classList.remove('open');
+  }
+  
+  function loadEtymology(word, srcLang) {
+    // Check if already in memory
+    var cached = CICADA_MEMORY.getEtymology(word, srcLang);
+    if (cached) {
+      EtymologyGraph.buildFromData(cached, word);
+      EtymologyGraph.render('etymology-graph');
+      showEtymologyInfo(cached);
+      analyzeBtn.disabled = false;
+      analyzeBtn.textContent = '🔄 重新 LLM 解析词源';
+    } else {
+      graphDiv.innerHTML = '<div style="color:#444;text-align:center;padding:60px 20px;font-size:0.8rem;">点击下方按钮用 LLM 解析「' + word + '」的词源</div>';
+      infoDiv.innerHTML = '';
+      analyzeBtn.disabled = false;
+      analyzeBtn.textContent = '🔬 LLM 解析词源';
+    }
+  }
+  
+  function showEtymologyInfo(data) {
+    var html = '<div class="etym-title">' + currentWord + ' 词源分析</div>';
+    
+    if (data.root_meaning) {
+      html += '<div class="etym-line"><span class="etym-root">词根含义：</span>' + data.root_meaning + '</div>';
+    }
+    if (data.root_language) {
+      html += '<div class="etym-line"><span class="etym-root">来源语言：</span>' + data.root_language + '</div>';
+    }
+    if (data.etymology_narrative) {
+      html += '<div class="etym-line">' + data.etymology_narrative + '</div>';
+    }
+    if (data.ancestors && data.ancestors.length > 0) {
+      html += '<div class="etym-line" style="margin-top:6px;"><b>演变路径：</b> ' + 
+        data.ancestors.map(function(a) { return (typeof a === 'string' ? a : a.word) + (a.language ? ' (' + a.language + ')' : ''); }).join(' → ') + ' → <b>' + currentWord + '</b></div>';
+    }
+    if (data.cognates && data.cognates.length > 0) {
+      html += '<div class="etym-line" style="margin-top:6px;"><b>同源词：</b> ' + 
+        data.cognates.map(function(c) { return '<span class="etym-cognate">' + (typeof c === 'string' ? c : c.word) + (c.language ? ' (' + c.language + ')' : '') + '</span>'; }).join(', ') + '</div>';
+    }
+    
+    infoDiv.innerHTML = html;
+  }
+  
+  async function analyzeEtymology() {
+    if (!currentWord) return;
+    
+    // Need to use LLM for analysis - try configured APIs
+    var llmConfig = null;
+    if (API_CONFIG.mode === 'deepseek' && API_CONFIG.deepseekKey) {
+      llmConfig = { provider: 'deepseek', key: API_CONFIG.deepseekKey };
+    } else if (API_CONFIG.mode === 'mimo' && API_CONFIG.mimoKey) {
+      llmConfig = { provider: 'mimo', key: API_CONFIG.mimoKey };
+    } else if (API_CONFIG.mode === 'minimax' && API_CONFIG.minimaxKey) {
+      llmConfig = { provider: 'minimax', key: API_CONFIG.minimaxKey };
+    } else if (API_CONFIG.polishProvider && API_CONFIG.polishKey) {
+      llmConfig = { provider: API_CONFIG.polishProvider, key: API_CONFIG.polishKey };
+    }
+    
+    if (!llmConfig) {
+      infoDiv.innerHTML = '<div style="color:#ff6644;">需要先配置至少一个 LLM API（DeepSeek / MiMo / MiniMax）才能解析词源</div>';
+      return;
+    }
+    
+    analyzeBtn.disabled = true;
+    analyzeBtn.textContent = '⏳ 解析中...';
+    graphDiv.innerHTML = '<div style="color:#7c8aff;text-align:center;padding:60px 20px;">⏳ LLM 正在分析「' + currentWord + '」的词源...</div>';
+    
+    var prompt = 'Analyze the etymology of the word "' + currentWord + '"' + (currentSrcLang ? ' (language: ' + currentSrcLang + ')' : '') + '. Return a JSON object with these fields (all optional):
+' +
+      '- "root_word": the ultimate root word
+' +
+      '- "root_meaning": meaning of the root
+' +
+      '- "root_language": language of origin (PIE, Latin, Greek, Old English, etc.)
+' +
+      '- "ancestors": array of ancestor words with {word, language, meaning, year, relationship}
+' +
+      '- "cognates": array of cognate words in other languages with {word, language, meaning}
+' +
+      '- "derivatives": array of derived words with {word, language, meaning, relationship}
+' +
+      '- "etymology_narrative": a 2-3 sentence summary of the word's etymological journey
+' +
+      'Output ONLY valid JSON, no markdown backticks, no explanations.';
+    
+    try {
+      var endpoint, headers, body;
+      
+      if (llmConfig.provider === 'deepseek') {
+        endpoint = 'https://api.deepseek.com/v1/chat/completions';
+        headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + llmConfig.key };
+        body = JSON.stringify({ model: 'deepseek-chat', messages: [{ role: 'user', content: prompt }], temperature: 0.1, max_tokens: 2000 });
+      } else if (llmConfig.provider === 'mimo') {
+        endpoint = 'https://api.xiaomimimo.com/v1/chat/completions';
+        headers = { 'Content-Type': 'application/json', 'api-key': llmConfig.key };
+        body = JSON.stringify({ model: 'mimo-v2-flash', messages: [{ role: 'user', content: prompt }], temperature: 0.1, max_completion_tokens: 2000 });
+      } else if (llmConfig.provider === 'minimax') {
+        endpoint = 'https://api.minimaxi.com/v1/text/chatcompletion_v2';
+        headers = { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + llmConfig.key };
+        body = JSON.stringify({ model: 'MiniMax-Text-01', messages: [{ role: 'user', content: prompt }], temperature: 0.1, max_tokens: 2000 });
+      }
+      
+      var resp = await fetch(endpoint, { method: 'POST', headers: headers, body: body });
+      var data = await resp.json();
+      var content = (data.choices && data.choices[0]) ? data.choices[0].message.content.trim() : '';
+      
+      // Try to parse JSON
+      var etymologyData;
+      try {
+        // Handle markdown code blocks
+        content = content.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
+        etymologyData = JSON.parse(content);
+      } catch(e) {
+        infoDiv.innerHTML = '<div style="color:#ff6644;">LLM 返回格式异常，请重试</div><pre style="color:#555;font-size:0.7rem;">' + content.substring(0, 300) + '</pre>';
+        analyzeBtn.disabled = false;
+        analyzeBtn.textContent = '🔬 LLM 解析词源';
+        return;
+      }
+      
+      // Store in memory
+      CICADA_MEMORY.storeEtymology(currentWord, currentSrcLang, etymologyData);
+      
+      // Render graph
+      EtymologyGraph.buildFromData(etymologyData, currentWord);
+      EtymologyGraph.render('etymology-graph');
+      showEtymologyInfo(etymologyData);
+      
+      analyzeBtn.textContent = '🔄 重新 LLM 解析词源';
+      updateStats();
+      
+    } catch(e) {
+      infoDiv.innerHTML = '<div style="color:#ff6644;">网络请求失败: ' + e.message + '</div>';
+    }
+    
+    analyzeBtn.disabled = false;
+  }
+  
+  // Event handlers
+  trigger.addEventListener('click', function() { openPanel(); });
+  closeBtn.addEventListener('click', closePanel);
+  analyzeBtn.addEventListener('click', analyzeEtymology);
+  
+  searchInput.addEventListener('input', function() {
+    var q = this.value.trim();
+    if (q.length < 1) {
+      suggestionsDiv.innerHTML = '';
+      analyzeBtn.disabled = true;
+      return;
+    }
+    
+    var results = CICADA_MEMORY.searchWords(q);
+    var html = '';
+    results.forEach(function(r) {
+      html += '<div class="etym-suggestion" data-word="' + r.word + '" data-src-lang="' + r.srcLang + '">' +
+        r.word + 
+        (r.srcLang ? '<span class="lang-tag">' + r.srcLang + '</span>' : '') +
+        (r.fromEtymology ? '<span class="lang-tag" style="color:#44ccaa;">已解析</span>' : '') +
+        '<span class="freq">' + r.freq + '次</span>' +
+        '</div>';
+    });
+    
+    suggestionsDiv.innerHTML = html || '<div style="color:#444;padding:8px;font-size:0.75rem;">无匹配词汇</div>';
+    
+    // Click handler on suggestions
+    var items = suggestionsDiv.querySelectorAll('.etym-suggestion');
+    items.forEach(function(item) {
+      item.addEventListener('click', function() {
+        var word = this.dataset.word;
+        var srcLang = this.dataset.srcLang;
+        searchInput.value = word;
+        suggestionsDiv.innerHTML = '';
+        currentWord = word;
+        currentSrcLang = srcLang;
+        loadEtymology(word, srcLang);
+        analyzeBtn.disabled = false;
+      });
+    });
+  });
+  
+  // Keyboard shortcut: Ctrl+E to toggle
+  document.addEventListener('keydown', function(e) {
+    if (e.ctrlKey && e.key === 'e') {
+      e.preventDefault();
+      panel.classList.contains('open') ? closePanel() : openPanel();
+    }
+  });
+  
+  updateStats();
+}
+
+// ============================================================
+// INTEGRATE WITH TRANSLATION: auto-record
+// ============================================================
+
+// Hook into cicadaTranslate to record translations
+var _originalCicadaTranslate = cicadaTranslate;
+cicadaTranslate = async function(text, src, tgt) {
+  var result = await _originalCicadaTranslate(text, src, tgt);
+  
+  // Record translation in memory
+  if (result && result.general_translation) {
+    var method = API_CONFIG.mode;
+    if (result._polished) method += '+polish';
+    CICADA_MEMORY.recordTranslation(text, result.general_translation, src, tgt, method);
+  }
+  
+  return result;
+};
+
+// Ensure global accessibility
+window.cicadaTranslate = cicadaTranslate;
+
+// Init on page load
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', function() {
+    loadAPIConfig();
+    initEtymologyPanel();
+  });
+} else {
+  loadAPIConfig();
+  initEtymologyPanel();
+}
+
+// Close panel on backdrop click
+document.addEventListener('click', function(e) {
+  var panel = document.getElementById('api-settings-panel');
+  if (panel && e.target === panel) {
+    panel.classList.remove('active');
+  }
+});
+
+</script>
+
+<div id="etymology-trigger" title="词源图谱">⚗</div>
+
+<div id="etymology-panel">
+  <button id="etymology-close">&times;</button>
+  <h3><span class="icon">⚗</span> 词源图谱 & 记忆</h3>
+  
+  <div id="etymology-memory-stats"></div>
+  
+  <input type="text" id="etymology-search" placeholder="搜索单词词源..." autocomplete="off">
+  <div id="etymology-suggestions"></div>
+  
+  <button id="etymology-analyze-btn" disabled>🔬 LLM 解析词源</button>
+  
+  <div id="etymology-graph"></div>
+  <div id="etymology-info"></div>
+</div>
+
+<script>
+// DIAGNOSTIC: check cicadaTranslate availability on DOM ready
+document.addEventListener('DOMContentLoaded', function() {
+  var diag = document.createElement('div');
+  diag.style.cssText = 'position:fixed;top:0;left:0;right:0;background:#111;color:#0f0;font:12px monospace;padding:6px 12px;z-index:99999;text-align:center;';
+  diag.textContent = 'DIAG: cicadaTranslate = ' + (typeof cicadaTranslate) + ' | window.cicadaTranslate = ' + (typeof window.cicadaTranslate) + ' | scripts ready';
+  document.body.insertBefore(diag, document.body.firstChild);
+  // Remove after 3s
+  setTimeout(function() { diag.remove(); }, 3000);
+});
+</script>
+</body>
+
+
+</html>
+
+
