@@ -2,7 +2,7 @@
 
 > ORIRI 知了 · CICADA 双模型翻译系统 | MarianMT + JIT Pipeline
 
-CICADA 是一个面向文化感知的双引擎翻译工具，采用 **MarianMT 机器译 + JIT 动态流水线**，结合 LLM 矫正确保翻译质量。内置词源图谱、平台记忆、范式解析等高级特性，支持中/英/日/韩/法/德/俄多语互译。
+CICADA 是一个面向文化感知的双引擎翻译工具，采用 **MarianMT 机器翻译 + JIT 动态流水线**，结合 LLM 矫正确保翻译质量。内置词源图谱、平台记忆、范式解析等高级特性，界面支持中/英/日/韩/法/德/俄多语互译，其中 ZH↔EN 与 JA↔EN 已完成端到端评测，其余方向为概念性设计、尚未验证（详见下文《适用范围与已知局限》）。
 
 ---
 
@@ -17,7 +17,7 @@ CICADA 动态模型
 翻译引擎 (三模式可切换)
 ├── MarianMT-HTTP  — Google Translate API (轻量快速)
 ├── MyMemory       — 社区翻译记忆库 (离线友好)
-├── LibreTranslate — 自托管(1 自托管翻译服务
+├── LibreTranslate — 自托管翻译服务
 └── LLM 矫正层     — DeepSeek/MiMo/MiniMax 多模型可选
 ```
 
@@ -75,7 +75,7 @@ Chrome / Edge / Firefox / Safari 最新版
 
 ## 适用范围与已知局限（Scope & Known Limitations）
 
-本仓库是论文 *Etymologically Grounded Machine Translation with Cultural Paradigm Transfer*（Dengyuan Xie, 2026）的可运行前端实现。为避免过度声称，以下限制如实披露：
+本仓库是论文 *Etymologically Grounded Machine Translation with Cultural Paradigm Transfer*（Dengyuan Xie, 2026）的可运行前端实现。为了避免过度声称，以下限制如实披露：
 
 **1. 没有人工干预环节（no human-in-the-loop intervention）**
 
@@ -94,14 +94,4 @@ Chrome / Edge / Firefox / Safari 最新版
 
 **3. 不适用的场景**
 
-不宜用于以 BLEU 为主导目标的翻译任务（新闻、技术文档、法规等）。本系统的价值主张仅限文化忠实度与词源可解释性优先的场景：文化传承、文学翻译、语言教学、人机协作翻译辅助。CA 的重要性不高于 BLEU 时，请使用标准 NMT 引擎。
-
-完整评测协议、标注指南、一致性分析与上述局限的原文论证见论文手稿及其补充材料。
-
----
-
-## 许可
-
-MIT License · © 2026 Dengyuan Xie (谢登元)
-
-项目主页：https://oriri.online
+不宜用于以 BLEU 为主已目标的翻译任务（新闻、技术文档、法规等）。本系统的价值为开仅限文化忠实度与词源可解释性优先的场景：文化传承、文学翻译、语言教学、人机协作翻译辅助。CA 的重要性不高于 BLEU 时，请使用标准 NMT [v2] 弥y��.
