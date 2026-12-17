@@ -41,8 +41,8 @@ CICADA 动态模型
 
 ```bash
 # 1. 克隆项目
-git clone <your-repo-url>
-cd cicada-project
+git clone https://github.com/Denlyvn/oriri.git
+cd oriri
 
 # 2. 直接打开
 start index.html   # Windows（macOS 用 open，Linux 用 xdg-open）
